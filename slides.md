@@ -111,48 +111,23 @@ The Weld check uses CORLA's published round comparison file.
 Write-up: [docs/CLI_OBSERVER_SI.md](https://github.com/nealmcb/corla-observer/blob/main/docs/CLI_OBSERVER_SI.md) in [github.com/nealmcb/corla-observer](https://github.com/nealmcb/corla-observer)
 
 ---
-class: table-slide
-## Style-based sampling: same work, far more contests confirmed
+### Style-based sampling: same work, less risk
 
-| 2020 general election | Uniform, as audited | Style-based (model) |
-|---|---:|---:|
-| Ballot cards examined | 8,306 | ~8,200 |
-| Contested contests at or under 3% risk | 317 of 560 | 334 to 396 of 557 |
-| Contests over 50% risk (little evidence) | 148 | 32 to 49 |
+<img src="risk-bands.svg" width="88%">
 
-* Style-based: statewide, legislative, judicial and regional contests at 3%
-  (~3,900 cards), plus 100 cards per county for its local contests
-* Every contest except recounts at 3%: ~23,000 cards
+* Dilution: HD 27 (Jefferson County, 2020) won by 1,892 votes:
+  0.5% of the county's 381,834 cards, 3.0% of the 63,531 that carry it
+  (~1,470 cards drawn countywide, ~240 with card styles)
 * Needs card styles (which contests each card carries) in the ballot manifest
 
 ???
-Uniform, as audited: CORLA's 2020 general audit, all rounds; 8,306 distinct cards examined. Risk levels are our analysis's for every contested contest (652 contests, 92 uncontested), at its last round, with the discrepancies found: targeted contests as CORLA sized them, the rest opportunistic risk levels (Kaplan-Markov, gamma 1.03905, each county cut back to the lowest county sampling rate, which discards cards and so is conservative). With zero discrepancies the counts barely move (319 at or under 3%, 148 over 50%).
+Uniform, as audited: CORLA's 2020 general audit, all rounds; 8,306 distinct cards examined. Risk levels are our analysis's for all 560 contested contests, at the last round, with the discrepancies found: targeted contests as CORLA sized them, the rest opportunistic risk levels (Kaplan-Markov, gamma 1.03905). Contests not targeted get only the cards that happen to land on them, spread by county size, and their margins are diluted over all the cards in their counties.
 
-Style-based model: our analysis's stylish_all_contests, "Pass B", 3%, simulated from the 2020 CVRs of 59 counties with CORLA's 2020 seed (other counties at their bounds). The state's contests are John Caron's strawman rule: 175 contests (17 statewide, 77 legislative, 17 regional, 64 judicial), first round 3,825 to 3,892 cards. Each county then spends up to 100 cards on its other contests (corla-observer's targeting menu, the "ladder"): 4,318 cards spent. Total about 8,150 to 8,210. Range in the table: at Colorado's historical discrepancy rates (334 at or under 3%, 49 over 50%) to zero discrepancies (396, 32). 557 contests: recounts (1) and IRV left out. Pooled risk treats the state sample's cards on a contest as a uniform sample of its cards.
+Style-based: our analysis's model (stylish_all_contests, "Pass B", 3%), simulated from the 2020 CVRs of 59 counties with CORLA's 2020 seed. The state samples John Caron's strawman contests at 3% (175: statewide, legislative, judicial, regional; 3,797 cards); each county then spends up to 100 cards on its other contests, stopping early once all are at or under 3% (4,318 cards spent of 6,300). Total 8,115. Shown at Colorado's historical discrepancy rates; with zero discrepancies: 396, 46, 84, 34. The three contests Colorado would recount get the risk the cards landing on them give: Arapahoe County Commissioner District 3 (165 votes) 99%, District Attorney 18th Judicial District (1,418 votes) 76%, Glenn Ridge Estates PID Ballot Issue 6D (a tie) 100%.
 
-Every contest except recounts: "Pass A", single seed, 22,936 to 23,564 cards at 3% (about 15,500 at 10%), zero discrepancies.
+Dilution example: House District 27 was audited opportunistically on Jefferson's 229 cards, risk 58%. Cards needed at 3% with no discrepancies, n = ln(0.03) / ln(1 − m / (2 × 1.03905)).
 
-Not like for like in one respect: CORLA's 2020 sample was sized for its own 60 targets with real discrepancies and rounds; the model's state sample is sized for the strawman's 175 contests in one round. The point is the allocation: uniform sampling spends cards in proportion to county size, style-based sampling spends them where each contest needs them.
-
----
-class: table-slide
-## Style-based sampling: fewer cards for the same contests (John Caron, rlauxe)
-
-| 2020 general, CORLA's 66 targets | Uniform | Style-based | Ratio |
-|---|---:|---:|---:|
-| Round 1 | 6,432 | 4,246 | 1.5 |
-| Round 2 | 8,006 | 4,443 | 1.8 |
-
-| Style-based, whole contests | Contests | Cards, round 1 | Cards, round 2 |
-|---|---:|---:|---:|
-| "Important" | 175 | 3,478 | 3,579 |
-| Important and targeted | 233 | 6,026 | 6,323 |
-| All | 520 | 15,834 | 16,264 |
-
-* Simulated errors at Colorado's 2020 rate (259 in 234,333, ~1 in 900); adaptive betting
-
-???
-John Caron's slide (email of 2026-12-04, "Slide showing advantages of style based sampling"), from rlauxe. For every contest on every card he changed the choice at random at the 2020 general's observed discrepancy rate (259 of 234,333 contest comparisons; now 260 in our typing), and used rlauxe's adaptive betting, which adjusts as errors are found. Six of CORLA's 66 targets are single-county portions of multi-county contests; every style-based contest is the whole contest. "Important": all statewide, regional, judicial and most multi-county contests. John's caution: he does not yet trust his earlier simulations of elections without CVRs, and will redo them.
+John Caron's rlauxe comparison (his slide of 2026-12-04): CORLA's 66 2020 targets need 6,432 cards uniformly against 4,246 style-based in round 1 (8,006 against 4,443 in round 2), with simulated errors at the 2020 rate.
 
 ---
 class: table-slide
