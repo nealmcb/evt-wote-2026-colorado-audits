@@ -24,15 +24,15 @@ To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colo
 ## Why this matters now
 
 * LLMs, the Great Bug Uncovering, attack surge, and race to patch threaten elections too
-* Thankfully we (mostly) have voter-verified paper ballots and know how to audit them!
-* Still, even risk-limiting audits are under attack from skeptics
-* Officials trusting the audit is not enough
-* The public needs to be able to check it for itself
+* Thankfully we (mostly) have voter-verified paper ballots allow evidence-based elections!
+* Help officials provide publicly-verifiable evidence
 
 **Goals:**
 
 * Document Colorado successes
-* Move Colorado from *officials trust the audit* to *anyone can verify it*
+* Move Colorado audits from
+  * *trustworthy by officials* to
+  * *verifiable by anyone*
 * Surface best practices for the rest of the country
 
 ---
@@ -40,19 +40,19 @@ To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colo
 
 * Every ballot is scanned centrally; the **cast vote record (CVR)** records every vote
 * A public dice roll seeds a publicly verifiable random sample
-* Audit boards review each sampled voter-verified ballot card and report every mark on every contest, without knowing how the system reported it
+* Audit boards review each sampled voter-verified ballot card and **report every mark on every contest**, without knowing how the system reported it
 * The CORLA software compares the two interpretations, driving the targeted contests (only) to meet the risk limit, by expanding the selection in extra rounds as necessary
 
 * The other contests are all audited *opportunistically*, but not guaranteed to meet a risk limit
 
-Note: some data is still incomplete, these figures will be updated as we fill in the gaps
+Note: some data is still incomplete, some analysis is preliminary, these figures will be updated as we fill in the gaps
 
 ???
 Targeted contests drive the sample size; the rest are compared "opportunistically".
 An audit of a contest is not the same as a risk-limiting audit of it.
 
 ---
-## A decade of ballot-level evidence
+## A decade of auditing evidence
 
 <img src="contests.svg" width="100%">
 
@@ -99,22 +99,30 @@ Too detailed to present; for readers of the deck. Open sample-sizes-by-county.sv
 ---
 ## Limitations of Colorado audits
 
-* Presidential primaries: only the plurality winner is audited, not the delegate allocation
+We focus here on these:
 
----
-## Targeted sampling
+* Most Cast-Vote Records are not usefully committed to before the random draw
+  * Redacted to preserve ballot anonymity before being shared with the public
+  * Public can't guarantee integrity of random selection
+* Selection of contests by partisan official
+* Humans don't check the comparison of the manual vote record with the cast vote record
+* Unpublished, and unconvincing risk levels for many contests
 
 ---
 ## The 2026 pilots: verifiable observation
 
-* All evidence **committed before the dice roll**:
-  signed (Sigstore), timestamped (OpenTimestamps), published
 * **Redacted CVRs** from La Plata, Morgan and Weld
+* Evidence **committed before the dice roll**:
+  signed (Sigstore), timestamped (OpenTimestamps), published
 * Observers checked each ballot read aloud against the CVR
 * Targeted and style-based extra draws
 
+<img src="morgan-observer-record.png" alt="Observer's printed record of Morgan ballot 103-74-21: Proposition 137 shown as No/Against in the CVR, with the observer's handwritten note that it was first read aloud as Yes" style="width: 95%">
+
 ???
-Thanks to the clerks: Tiffany Lee (La Plata), Carly Koppes (Weld), Kevin Strauch (Morgan).
+Mike Raisch's record, Morgan board 1, page 5 of 12: the board first read Proposition 137 on
+ballot 103-74-21 as Yes, then both members questioned it themselves and changed it to No before
+submitting. The header ties the page to the committed extract (372402f1).
 
 ---
 ## What observers found
@@ -207,12 +215,13 @@ Prerequisite: a trusted upper bound on the cards carrying each contest, from car
 anonymize_cvr 0.4.0: precinct redaction by default, rare contests and rare ballot types redacted.
 
 ---
-class: center, middle
-
+class: table-slide
 ## Thanks
 
-Matt Crane (CCCA), the clerks of La Plata, Morgan and Weld,
-and the Colorado Secretary of State's office
+* Matt Crane (Clerks Association, former Arapahoe Clerk)
+* Pilot county clerks Tiffany Lee (La Plata), Carly Koppes (Weld), Kevin Strauch (Morgan)
+* Colorado Department of State
+* Philip Stark
 
 [github.com/nealmcb/corla-observer](https://github.com/nealmcb/corla-observer)
 [github.com/nealmcb/anonymize_cvr](https://github.com/nealmcb/anonymize_cvr)
