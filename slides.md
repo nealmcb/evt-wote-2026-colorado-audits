@@ -2,7 +2,7 @@ class: center, middle
 
 ## Evidence and Best Practices from Colorado Audits
 
-### 7,967 contests in a decade
+### 7,905 contests in a decade
 
 Neal McBurnett, Lori Mohr Stevens, John Caron, Mike Raisch
 
@@ -56,11 +56,11 @@ An audit of a contest is not the same as a risk-limiting audit of it.
 
 <img src="contests.svg" width="100%">
 
-**7,967 contests** since 2019:
-**639 targeted**, **7,328 opportunistic**
+**7,905 contests** since 2019:
+**576 targeted**, **7,329 opportunistic**
 
 ???
-7,967 contests from 2019 through the 2026 general, as in Table 1; 981 of them in the 2026 general, and 464 in the 2024 presidential and state primaries (64 and 400). The chart leaves out the 2020 presidential primary's 2 contests (7,965 shown, 637 targeted).
+7,905 contests from 2019 through the 2026 general, as in Table 1; 981 of them in the 2026 general, and 400 in the 2024 state primary. The chart leaves out the 2020 and 2024 presidential primaries' 2 contests each (7,901 shown, 573 targeted). In 2024 CORLA audited the Democratic presidential primary only as 63 county contests, each on its own county's margin; we count it as one statewide contest, so it is opportunistic.
 Targeted: the whole contest was a formal sampling target. A county portion of a multi-county contest, targeted on one county's margin, does not make the contest targeted.
 Opportunistic: every other contest, audited on the cards drawn for the targets. Each gets an opportunistic risk level, which CORLA does not report.
 Source: Table 1, from the rebuilt cross-election database (the 2024 primaries added 2026-12-04), which we may publish.
@@ -232,17 +232,17 @@ class: table-slide, wide
 | 2022 (primary) | 651 | 38 | 613 | 543 | 96 | 12 |
 | 2023 | 661 | 43 | 618 | 511 | 148 | 2 |
 | 2024 (general) | 721 | 63 | 658 | 555 | 142 | 24 |
-| 2024 (presidential) | 64 | 64 | 0 | 63 | 0 | 1 |
+| 2024 (presidential) | 2 | 1 | 1 | 0 | 0 | 2 |
 | 2024 (primary) | 400 | 46 | 354 | 278 | 120 | 2 |
 | 2025 | 640 | 62 | 578 | 515 | 124 | 1 |
 | 2026 (general) | 981 | 52 | 929 | 814 | 141 | 26 |
 | 2026 (primary) | 620 | 26 | 594 | 512 | 97 | 11 |
-| **Total** | **7,967** | **639** | **7,328** | **6,378** | **1,476** | **113** |
+| **Total** | **7,905** | **576** | **7,329** | **6,315** | **1,476** | **114** |
 
 ???
 Caption: Targeted and opportunistic contests by election, and by county span.
 
-Across the full survey (the table), **639 of 7,967 contests (8.0%) were targeted, and the other 7,328 (92.0%) were audited opportunistically**. Targeted contests are consistently a small minority of the total — never more than about 12% (setting aside the 2020 and 2024 presidential primaries, whose contests were all targeted: one per county in 2024), and 4 to 5% in the 2022 general and the 2026 primary and general, where the number of small down-ballot contests grows faster than the number of contests formally selected to drive sampling.
+Across the full survey (the table), **576 of 7,905 contests (7.3%) were targeted, and the other 7,329 (92.7%) were audited opportunistically**. Targeted contests are consistently a small minority of the total — never more than about 12% (setting aside the 2020 and 2024 presidential primaries, with two contests each), and 4 to 5% in the 2022 general and the 2026 primary and general, where the number of small down-ballot contests grows faster than the number of contests formally selected to drive sampling.
 
 ---
 class: table-slide, wide
@@ -259,12 +259,12 @@ class: table-slide, wide
 | 2022 (primary) | 651 | 38 | 613 | 1 | 543 | 96 | 12 |
 | 2023 | 661 | 43 | 618 | 69 | 511 | 148 | 2 |
 | 2024 (general) | 721 | 63 | 658 | 59 | 555 | 142 | 24 |
-| 2024 (presidential) | 64 | 64 | 0 | 0 | 63 | 0 | 1 |
+| 2024 (presidential) | 2 | 1 | 1 | 0 | 0 | 0 | 2 |
 | 2024 (primary) | 400 | 46 | 354 | 6 | 278 | 120 | 2 |
 | 2025 | 640 | 62 | 578 | 30 | 515 | 124 | 1 |
 | 2026 (general) | 981 | 52 | 929 | 53 | 814 | 141 | 26 |
 | 2026 (primary) | 620 | 26 | 594 | 1 | 512 | 97 | 11 |
-| **Total** | **7,967** | **639** | **7,328** | **382** | **6,378** | **1,476** | **113** |
+| **Total** | **7,905** | **576** | **7,329** | **382** | **6,315** | **1,476** | **114** |
 
 ???
 Caption: Targeted and opportunistic contests by election, and by county span. "Of which no comparison row" is the part of the opportunistic count that no row of CORLA's comparison export names.

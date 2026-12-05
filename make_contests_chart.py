@@ -10,7 +10,7 @@ contest was a formal target) and opportunistic contests (every other contest, au
 cards drawn for other targets; a contest whose only targets were county portions, each sized
 on one county's margin, is opportunistic). Every opportunistic contest has an opportunistic
 risk level. 2017-2018 (ballot-list era) are not in that table, and the 2020
-presidential primary's 2 contests are left out of the chart. Colours are Okabe-Ito blue and
+and 2024 presidential primaries' 2 contests each are left out of the chart. Colours are Okabe-Ito blue and
 orange, readable with red-green colour blindness; the legend also labels each band in text.
 Standard library only.
 """
@@ -25,7 +25,6 @@ ROWS = [  # election, targeted, opportunistic
     ("2022 primary", 38, 613),
     ("2022 general", 43, 918),
     ("2023", 43, 618),
-    ("2024 pres. primary", 64, 0),
     ("2024 primary", 46, 354),
     ("2024 general", 63, 658),
     ("2025", 62, 578),
