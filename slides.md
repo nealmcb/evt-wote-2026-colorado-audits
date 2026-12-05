@@ -79,6 +79,14 @@ Mirror: [github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter)
 Rounds: a target is what CORLA sizes a sample for, either a whole contest or a county portion of a multi-county contest sized on one county's margin. The five targets that reached round 3 were all whole contests: Otero County Clerk (2018 general, round 4), Proposition DD (2019, statewide), City of Colorado Springs Ballot Question 2C (2020 general), Kiowa County Treasurer (2022 general), Dove Creek Ambulance District Ballot Issue 6A (2024 general). Source: the Audit Center's round files, as mirrored at github.com/nealmcb/auditcenter.
 
 ---
+## Sample sizes: every audit since 2017
+
+<img src="sample-sizes.svg" width="100%">
+
+???
+Ballot cards examined in each statewide risk-limiting audit, all rounds. From 2019 on: distinct cards in CORLA's contest comparison export. 2017 and 2018: the county final reports' "Ballot Cards Audited" per round, summed (a card drawn in two rounds may count twice); the 2018 general has 59 counties' reports. The 2024 presidential primary and state primary come from the comparison files recovered from the Wayback Machine into the mirror; for the 2024 state primary only round 1 was captured, so its figure is round 1 only. The 2020 presidential primary audited only its two statewide contests, with wide margins: 155 cards. Single-county IRV pilots (Boulder 2023, 2025) are left out. Source: cards-examined.csv, from our analysis's cards_examined module.
+
+---
 ## Limitations of Colorado audits
 
 ---
@@ -189,6 +197,15 @@ and the Colorado Secretary of State's office
 [github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter)
 
 [sites.google.com/view/auditenhancement](https://sites.google.com/view/auditenhancement)
+
+---
+class: wide
+## Sample sizes by county and audit (detail)
+
+<img src="sample-sizes-by-county.svg" style="height:560px">
+
+???
+Too detailed to present; for readers of the deck. Open sample-sizes-by-county.svg on its own to zoom; hovering a cell shows the county's cards and, where we have its manifest, the share of its cards examined. Counties are ordered by their largest ballot manifest. Big cells are counties with their own narrow targeted contests that went to more rounds: for example El Paso in the 2020 general (1,195 cards over three rounds, City of Colorado Springs Ballot Question 2C) and Arapahoe in 2019 (1,901). 2024 primary figures are round 1 only (Broomfield 1, Lake 1, Chaffee 2 cards in that round). Blank: the county is not in that audit's data (for example Gunnison in the 2020 general, Garfield before 2019). Same sources as the previous chart.
 
 <!-- analysis tables: start (make_table_slides.py) -->
 ---
