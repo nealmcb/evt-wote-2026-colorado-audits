@@ -24,7 +24,7 @@ To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colo
 ## Why this matters now
 
 * LLMs, the Great Bug Uncovering, attack surge, and race to patch threaten elections too
-* Thankfully we (mostly) have voter-verified paper ballots allow evidence-based elections!
+* Thankfully we (mostly) have voter-verified paper ballots which allow evidence-based elections!
 * Help officials provide publicly-verifiable evidence
 
 **Goals:**
@@ -38,7 +38,7 @@ To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colo
 ---
 ## How Colorado audits
 
-* Every ballot is scanned centrally; the **cast vote record (CVR)** records every vote
+* Every ballot is scanned centrally, so the **cast vote record (CVR)** can be **matched to individual ballots**
 * A public dice roll seeds a publicly verifiable random sample
 * Audit boards review each sampled voter-verified ballot card and **report every mark on every contest**, without knowing how the system reported it
 * The CORLA software compares the two interpretations, driving the targeted contests (only) to meet the risk limit, by expanding the selection in extra rounds as necessary
@@ -72,12 +72,43 @@ Source: Table 1, from the rebuilt cross-election database (the 2024 primaries ad
 * **1,510,722** contest comparisons; **975** discrepancies (0.065%)
 * Discrepancy rates vary about twentyfold between elections
 * Ten years: five contests went to round 3, one to round 4
-* Causes: mostly audit boards' ballot retrieval or data-entry slips, occasional adjudication or vote interpretation differences
+* Causes: mostly audit board retrieving the wrong ballot. Also data-entry slips, occasional issues from voting system adjudication or ambiguous marks
 
 ???
 Discrepancies: o2/o1 overstatements and u1/u2 understatements, Kaplan-Markov typing matching CORLA's rule.
 Mirror: [github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter), files kept since 2017 at the Audit Center's own paths.
 Rounds: a target is what CORLA sizes a sample for, either a whole contest or a county portion of a multi-county contest sized on one county's margin. The five targets that reached round 3 were all whole contests: Otero County Clerk (2018 general, round 4), Proposition DD (2019, statewide), City of Colorado Springs Ballot Question 2C (2020 general), Kiowa County Treasurer (2022 general), Dove Creek Ambulance District Ballot Issue 6A (2024 general). Source: the Audit Center's round files, as mirrored at github.com/nealmcb/auditcenter.
+
+---
+class: table-slide, wide
+### Discrepancy types
+
+Surprising level of two-vote overstatements (vote for reported loser, not reported winner)
+
+| Election | o2 | o1 | u1 | u2 | Total | Examined | Rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2018 general | 6 | 3 | 0 | 3 | 12 | 164,796 | 0.0073% |
+| 2019 | 26 | 12 | 10 | 20 | 68 | 58,659 | 0.1159% |
+| 2020 (presidential) | 0 | 0 | 0 | 0 | 0 | 155 | 0.0000% |
+| 2020 (primary) | 16 | 4 | 4 | 16 | 40 | 61,546 | 0.0650% |
+| 2020 (general) | 59 | 69 | 85 | 47 | 260 | 234,333 | 0.1110% |
+| 2021 | 5 | 11 | 10 | 6 | 32 | 60,597 | 0.0528% |
+| 2022 (primary) | 6 | 8 | 5 | 7 | 26 | 118,827 | 0.0219% |
+| 2022 (general) | 54 | 39 | 36 | 24 | 153 | 233,223 | 0.0656% |
+| 2023 | 5 | 3 | 9 | 2 | 19 | 35,486 | 0.0535% |
+| 2024 (presidential) | 0 | 1 | 1 | 0 | 2 | 3,346 | 0.0598% |
+| 2024 (primary) | 4 | 2 | 2 | 2 | 10 | 58,877 | 0.0170% |
+| 2024 (general) | 48 | 51 | 71 | 55 | 225 | 149,272 | 0.1507% |
+| 2025 | 4 | 6 | 3 | 4 | 17 | 47,706 | 0.0356% |
+| 2026 (primary) | 5 | 0 | 0 | 2 | 7 | 92,536 | 0.0076% |
+| 2026 (general) | 44 | 22 | 19 | 19 | 104 | 191,363 | 0.0543% |
+| **Overall** | **282** | **231** | **255** | **207** | **975** | **1,510,722** | **0.0645%** |
+| Overall rate | 0.0187% | 0.0153% | 0.0169% | 0.0137% | — | — | 0.0645% |
+
+???
+Caption: Two- and one-vote overstatement (o2/o1) and one- and two-vote understatement (u1/u2) discrepancy counts and rates by election; Total counts typed discrepancies only. The 2017 coordinated election and the 2018 primary have no comparison data; Table~\ref{tab:county-discrepancy-totals} gives CORLA's county totals for them.
+
+Across every election with ballot-level comparison data (2018 general, aggregate counts for its targeted contests only, plus every "contest CSV"-era election, fifteen instances in all), **975 genuine, typed discrepancies were found across 1,510,722 examined contest-ballot comparisons, an overall rate of 0.065%** — broken down by Kaplan-Markov type and by election in the table.
 
 ---
 ## Sample sizes: every audit since 2017
@@ -104,19 +135,29 @@ We focus here on these:
 * Most Cast-Vote Records are not usefully committed to before the random draw
   * Redacted to preserve ballot anonymity before being shared with the public
   * Public can't guarantee integrity of random selection
-* Selection of contests by partisan official
+* Selection of contests for RLA by partisan official
 * Humans don't check the comparison of the manual vote record with the cast vote record
-* Unpublished, and unconvincing risk levels for many contests
+* Unpublished, and unconvincing risk levels for opportunistic contests
+
+* Note also non-voter-verified ballots (Internet receipt) 
+
+???
+Doesn't treat internet ballots as unverified
 
 ---
-## The 2026 pilots: verifiable observation
+### Weld County Observation Pilot, 2026 Primary
+
+<img src="weld-primary-auditing.jpg" alt="Audit board and observers at the Weld County audit of the 2026 primary" style="height: 540px; display: block; margin: 0 auto">
+
+---
+## 2026 pilots: verifiable data, random selection
 
 * **Redacted CVRs** from La Plata, Morgan and Weld
 * Evidence **committed before the dice roll**:
   signed (Sigstore), timestamped (OpenTimestamps), published
+* Reproduced random selection from the seed
 * Observers checked each ballot read aloud against the CVR
-* Targeted and style-based extra draws
-
+* 
 <img src="morgan-observer-record.png" alt="Observer's printed record of Morgan ballot 103-74-21: Proposition 137 shown as No/Against in the CVR, with the observer's handwritten note that it was first read aloud as Yes" style="width: 85%">
 
 ???
@@ -147,13 +188,20 @@ audit, once CORLA posted its selections. Same ballots, order and choices; only t
 from PREDICTED ORDER to AUDIT CENTER ORDER, so every page hash changed.
 
 ---
-## What observers found
+## 2026 pilots: observations
 
-* 52 targeted contests: 50 met the risk limit in round 1, 2 in round 2
-* In Weld, the redacted CVR matched CORLA's own CVR
-  on every audited card: **5,980 of 5,980** choices
-* Observers' records: uploaded live, but signed on their own devices,
-  checkable without trusting our server software (*a model for CORLA itself?*)
+* 3 discrepancies out of 10,195 comparisons, 0.03%, all opportunistic
+
+* 2 misreadings in Morgan (1 more corrected before submission), flagged live by observers
+* 1 audit board data-entry error in Weld
+
+* Observers' recorded various ways: paper, excel, online live and signed on their own devices,
+  checkable without trusting the observer's server software
+
+* Targeted and style-based extra draws:
+  * Happy to choose ballots from bins, impressed at matches
+  * "Pull 8th ballot from the 14th batch in ballot box #18"
+  * Or target samples for contests by style leveraging the CVRs
 
 ???
 Targeted contests from CORLA's round 2 contest.csv and results report; round 2 was Jackson County Assessor and Montezuma County Commissioner District 1. CORLA's 71 targets are these 52 targeted contests plus 19 county portions of multi-county contests, each sized on one county's margin; a county portion is a target but not a targeted contest, so the 19 are not counted here.
@@ -162,11 +210,26 @@ Write-up: [docs/CLI_OBSERVER_SI.md](https://github.com/nealmcb/corla-observer/bl
 
 ---
 class: table-slide
+## Modernization of Colorado's Audits
+
+* Colorado RLA Modernization Working Group (DOS, Clerks, experts)
+* Automate timely redaction of cast-vote records: *anonymize_cvr*
+* Report risk levels for all contests
+* Audit yet more efficiently with style-based sampling
+* Adopt rule for selecting contests to target
+* etc.
+
+???
+and consistent sampling
+
+---
+class: table-slide
 ## Uniform vs Style-based Sampling
 
 * Card styles say which contests each card carries
 * Uniform sampling is inefficient for many contests
-* Jefferson County, 2020, House District 27 contest, Titone won by **1,892 votes**, 3%
+
+Jefferson County, 2020, House District 27 contest, Titone won by **1,892 votes**, 3%:
 
 | | Uniform | Style-based |
 |---|---:|---:|
@@ -174,11 +237,15 @@ class: table-slide
 | Margin as a share of those cards | 0.50% | 3.0% |
 | Cards needed for a 3% risk limit | ~1,470 | ~240 |
 
+The contest was **not selected for RLA**.
+
 ???
 Votes: Brianna Titone 29,566, Vicki Pyne 27,674, Cory Schaeffer 3,468; margin 1,892. The race is on 63,531 of Jefferson County's 381,834 cards (CORLA's card counts). The diluted margin is the margin over the cards sampled from: over all the county's cards, as uniform sampling must use, 0.50%; over the cards carrying the race, as style-based sampling can, 2.98%. Cards needed at 3% with no discrepancies, Kaplan-Markov as CORLA estimates it: n = ln(0.03) / ln(1 − m / (2 × 1.03905)), giving 1,469 and 243. In the real audit the race was audited opportunistically on the 229 Jefferson cards drawn for other targets: risk 58%.
 
 ---
 ### Style-based sampling: same work, less risk
+
+*Also moves from current manual contest selection with rule-based selection of all statewide, legislative, regional contests, with some extra cards at county level*
 
 <img src="risk-bands.svg" width="88%">
 
@@ -191,7 +258,7 @@ John Caron's rlauxe comparison (his slide of 2026-12-04): CORLA's 66 2020 target
 
 ---
 class: table-slide
-## Style-based audits of legislative contests (draft for John to check)
+## Style-based audits of legislative contests
 
 | Colorado general election | 2020 | 2022 | 2024 | 2026 |
 |---|---:|---:|---:|---:|
@@ -201,10 +268,7 @@ class: table-slide
 | Cards examined, all contests | 8,306 | 6,454 | 4,897 | 5,553 |
 | Est. cards for all at 3%, style-based | ≤ 4,100 | ≤ 6,400 | ≤ 5,200\* | ≤ 3,900 |
 
-* Diluted margin over the contest's own cards: 2024 House District 1
-  (10,071 votes), 0.68% → 26.4%, so ~1,064 → ~26 cards
 * rlauxe's 2024 simulation: targets, statewide and most legislative contests in 4,792 cards
-* Needs card styles in the ballot manifest
 
 \*Not counting two House contests in recount range
 
@@ -241,36 +305,37 @@ class: table-slide
 ## Thanks
 
 * Matt Crane (Clerks Association, former Arapahoe Clerk)
-* Pilot county clerks Tiffany Lee (La Plata), Carly Koppes (Weld), Kevin Strauch (Morgan)
+* Pilot county clerks: Tiffany Lee (La Plata), Carly Koppes (Weld), Kevin Strauch (Morgan)
 * Colorado Department of State
 * Philip Stark
 
 [github.com/nealmcb/corla-observer](https://github.com/nealmcb/corla-observer)
 [github.com/nealmcb/anonymize_cvr](https://github.com/nealmcb/anonymize_cvr)
 [github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter)
+[github.com/JohnLCaron/rlauxe](https://github.com/JohnLCaron/rlauxe)
 
 [sites.google.com/view/auditenhancement](https://sites.google.com/view/auditenhancement)
 
 ---
 class: table-slide, wide
-### Table 1
+### Types of Contests 
 
 | Election | Total contests | Targeted | Opportunistic | Single-county | Partial multi-county | Statewide |
 |---|---:|---:|---:|---:|---:|---:|
 | 2019 | 576 | 52 | 524 | 457 | 117 | 2 |
-| 2020 (general) | 652 | 60 | 592 | 510 | 142 | 0 |
-| 2020 (presidential) | 2 | 2 | 0 | 0 | 0 | 2 |
+| 2020 (presidential primary) | 2 | 2 | 0 | 0 | 0 | 2 |
 | 2020 (primary) | 372 | 34 | 338 | 282 | 87 | 3 |
+| 2020 (general) | 652 | 60 | 592 | 510 | 142 | 0 |
 | 2021 | 666 | 54 | 612 | 537 | 127 | 2 |
-| 2022 (general) | 961 | 43 | 918 | 801 | 135 | 25 |
 | 2022 (primary) | 651 | 38 | 613 | 543 | 96 | 12 |
+| 2022 (general) | 961 | 43 | 918 | 801 | 135 | 25 |
 | 2023 | 661 | 43 | 618 | 511 | 148 | 2 |
-| 2024 (general) | 721 | 63 | 658 | 555 | 142 | 24 |
-| 2024 (presidential) | 2 | 1 | 1 | 0 | 0 | 2 |
+| 2024 (presidential primary) | 2 | 1 | 1 | 0 | 0 | 2 |
 | 2024 (primary) | 400 | 46 | 354 | 278 | 120 | 2 |
+| 2024 (general) | 721 | 63 | 658 | 555 | 142 | 24 |
 | 2025 | 640 | 62 | 578 | 515 | 124 | 1 |
-| 2026 (general) | 981 | 52 | 929 | 814 | 141 | 26 |
 | 2026 (primary) | 620 | 26 | 594 | 512 | 97 | 11 |
+| 2026 (general) | 981 | 52 | 929 | 814 | 141 | 26 |
 | **Total** | **7,905** | **576** | **7,329** | **6,315** | **1,476** | **114** |
 
 ???
@@ -281,35 +346,8 @@ Presidential primaries: CORLA targeted only the plurality winner; the delegate a
 Across the full survey (the table), **576 of 7,905 contests (7.3%) were targeted, and the other 7,329 (92.7%) were audited opportunistically**. Targeted contests are consistently a small minority of the total — never more than about 12% (setting aside the 2020 and 2024 presidential primaries, with two contests each), and 4 to 5% in the 2022 general and the 2026 primary and general, where the number of small down-ballot contests grows faster than the number of contests formally selected to drive sampling.
 
 ---
-class: table-slide, wide
-### Table 1, earlier version: of which no comparison row
-
-| Election | Total contests | Targeted | Opportunistic | of which no comparison row | Single-county | Partial multi-county | Statewide |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 2019 | 576 | 52 | 524 | 22 | 457 | 117 | 2 |
-| 2020 (general) | 652 | 60 | 592 | 66 | 510 | 142 | 0 |
-| 2020 (presidential) | 2 | 2 | 0 | 0 | 0 | 0 | 2 |
-| 2020 (primary) | 372 | 34 | 338 | 17 | 282 | 87 | 3 |
-| 2021 | 666 | 54 | 612 | 21 | 537 | 127 | 2 |
-| 2022 (general) | 961 | 43 | 918 | 37 | 801 | 135 | 25 |
-| 2022 (primary) | 651 | 38 | 613 | 1 | 543 | 96 | 12 |
-| 2023 | 661 | 43 | 618 | 69 | 511 | 148 | 2 |
-| 2024 (general) | 721 | 63 | 658 | 59 | 555 | 142 | 24 |
-| 2024 (presidential) | 2 | 1 | 1 | 0 | 0 | 0 | 2 |
-| 2024 (primary) | 400 | 46 | 354 | 6 | 278 | 120 | 2 |
-| 2025 | 640 | 62 | 578 | 30 | 515 | 124 | 1 |
-| 2026 (general) | 981 | 52 | 929 | 53 | 814 | 141 | 26 |
-| 2026 (primary) | 620 | 26 | 594 | 1 | 512 | 97 | 11 |
-| **Total** | **7,905** | **576** | **7,329** | **382** | **6,315** | **1,476** | **114** |
-
-???
-Caption: Targeted and opportunistic contests by election, and by county span. "Of which no comparison row" is the part of the opportunistic count that no row of CORLA's comparison export names.
-
-Contests by election (2019 through the 2026 general), from the analysis repository's talk_tables module (commit 0dba215 onward, the 2024 primaries included). This version splits out the opportunistic contests that no row of CORLA's comparison export names; every one of them still has an opportunistic risk level.
-
----
 class: table-slide
-### Table 2: Selection reproduction data: probably drop this slide
+### Selection reproduction data
 
 | Election | County-level targets | Statewide targets |
 |---|---:|---:|
@@ -321,9 +359,9 @@ class: table-slide
 | 2022 (primary) | 80/80 | 2/2 |
 | 2022 (general) | 63/63 | 6/6 |
 | 2023 | 63/63 | 1/1 |
-| 2024 (general) | 63/63 | 2/2 |
 | 2024 (presidential) | 62/63 | 1/1 |
 | 2024 (primary) | 70/70 | 2/2 |
+| 2024 (general) | 63/63 | 2/2 |
 | 2025 | 73/73 | 2/2 |
 | 2026 (primary) | 112/112 | 1/1 |
 | 2026 (general) | 66/66 | 5/5 |
@@ -336,37 +374,8 @@ Across the fourteen election instances where the necessary files exist (the earl
 The 2024 primaries (added 2026-12-04) are checked in the analysis's draw pool, with manifests completed from CORLA's own batch comparison file: the public Broomfield and Montezuma manifests for the state primary each lack the final batch of the manifest CORLA used, and 35 counties have no public manifest for the presidential primary. Larimer's manifest order (its tabulators interleaved batch by batch) cannot be recovered from that file, so its Democratic presidential target is the one not reproduced, and 4 of the 42 statewide Republican draws are placed only to Larimer, not to the card.
 
 ---
-class: table-slide, wide
-### Table 4: Discrepancy types
-
-| Election | o2 | o1 | u1 | u2 | Total | Examined | Rate |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 2018 general | 6 | 3 | 0 | 3 | 12 | 164,796 | 0.0073% |
-| 2019 | 26 | 12 | 10 | 20 | 68 | 58,659 | 0.1159% |
-| 2020 (general) | 59 | 69 | 85 | 47 | 260 | 234,333 | 0.1110% |
-| 2020 (presidential) | 0 | 0 | 0 | 0 | 0 | 155 | 0.0000% |
-| 2020 (primary) | 16 | 4 | 4 | 16 | 40 | 61,546 | 0.0650% |
-| 2021 | 5 | 11 | 10 | 6 | 32 | 60,597 | 0.0528% |
-| 2022 (general) | 54 | 39 | 36 | 24 | 153 | 233,223 | 0.0656% |
-| 2022 (primary) | 6 | 8 | 5 | 7 | 26 | 118,827 | 0.0219% |
-| 2023 | 5 | 3 | 9 | 2 | 19 | 35,486 | 0.0535% |
-| 2024 (general) | 48 | 51 | 71 | 55 | 225 | 149,272 | 0.1507% |
-| 2024 (presidential) | 0 | 1 | 1 | 0 | 2 | 3,346 | 0.0598% |
-| 2024 (primary) | 4 | 2 | 2 | 2 | 10 | 58,877 | 0.0170% |
-| 2025 | 4 | 6 | 3 | 4 | 17 | 47,706 | 0.0356% |
-| 2026 (general) | 44 | 22 | 19 | 19 | 104 | 191,363 | 0.0543% |
-| 2026 (primary) | 5 | 0 | 0 | 2 | 7 | 92,536 | 0.0076% |
-| **Overall** | **282** | **231** | **255** | **207** | **975** | **1,510,722** | **0.0645%** |
-| Overall rate | 0.0187% | 0.0153% | 0.0169% | 0.0137% | — | — | 0.0645% |
-
-???
-Caption: Two- and one-vote overstatement (o2/o1) and one- and two-vote understatement (u1/u2) discrepancy counts and rates by election; Total counts typed discrepancies only. The 2017 coordinated election and the 2018 primary have no comparison data; Table~\ref{tab:county-discrepancy-totals} gives CORLA's county totals for them.
-
-Across every election with ballot-level comparison data (2018 general, aggregate counts for its targeted contests only, plus every "contest CSV"-era election, fifteen instances in all), **975 genuine, typed discrepancies were found across 1,510,722 examined contest-ballot comparisons, an overall rate of 0.065%** — broken down by Kaplan-Markov type and by election in the table.
-
----
 class: table-slide
-### Table 5: CORLA's untyped county totals, 2017 and the 2018 primary
+### 2017 and 2018 primary discrepancies: untyped county totals
 
 | Election | Counties | Cards audited | Audited contests | Other contests | Total |
 |---|---:|---:|---:|---:|---:|
@@ -377,31 +386,3 @@ class: table-slide
 Caption: Discrepancies in the 2017 coordinated election and the 2018 primary as CORLA's state audit reports count them, summed over each county's latest Round Summary block: ballot cards audited, and discrepancies in the county's audited contests and in its other contests. The counts are untyped and count a ballot card once in each group, so they are not comparable with the rates of Table~\ref{tab:discrepancy-typing-by-election}.
 
 From our analysis: For the 2017 coordinated election and the 2018 primary, CORLA's state audit reports give only untyped county totals (the table): 65 discrepancies on 3,104 ballot cards audited in 50 counties in 2017, and 91 on 7,971 cards in 58 counties in the 2018 primary. CORLA's unit is not ours. For the 2022 general, which has both records, the state report's 7 discrepancies in audited contests and 52 in other contests are exactly the numbers of audited ballot cards with at least one genuine discrepancy in an audited contest and in any other contest; the same holds for the 2023 coordinated election and the 2026 primary. CORLA thus counts a card once in each group, however many of its contests disagree, where we count every contest: the 2022 general's 59 by CORLA's count are 186 genuine discrepancies (153 typed) by ours.
-
----
-class: table-slide
-### Table 6 (low importance): Secretary of State discrepancy reports, two transcriptions compared: to be reviewed, not included
-
-| Election | Independently re-derived | Previously published | Gap |
-|---|---:|---:|---:|
-| 2020 (primary) | 119 | 122 | −3 |
-| 2020 (general) | 276 | 280 | −4 |
-| 2021 | 38 | 44 | −6 |
-| 2022 (primary) | 86 | 93 | −7 |
-| 2023 | 22 | 22 | exact |
-| 2024 | 235 | 235 | exact |
-| 2025 | 22 | 22 | exact |
-| 2026 (primary) | 16 | 16 | exact |
-| **Total** | **814** | **834** | **−20** |
-
-???
-Caption: Reconciliation of the independently re-derived discrepancy-report row counts against an earlier published tally of the same eight elections.
-
-From our analysis: A from-scratch re-derivation of the same underlying Secretary of State reports, performed independently of an earlier published tally of the same eight elections, reproduces four of the eight exactly but comes up 20 rows short across the other four (814 versus 834 total, a 2.4% gap):
-
-<!-- analysis tables: end -->
-
----
-## More material
-
-* Note big risks of internet ballots, limited to print-disabled voters
