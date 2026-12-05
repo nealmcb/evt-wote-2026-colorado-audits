@@ -359,6 +359,4 @@ From our analysis: A from-scratch re-derivation of the same underlying Secretary
 ## More material
 
 * Note big risks of internet ballots, limited to print-disabled voters
-* Note missing 2024 Primary - not yet recovered from CO SOS
-
-consider TODO: /srv/voting/audit/corla/talks/evt-wote-2026-colorado-audits/
+* Note the 2024 primary is only partly recovered (round 1 only, from the Wayback Machine)
