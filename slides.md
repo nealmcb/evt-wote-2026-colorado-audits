@@ -268,16 +268,10 @@ class: table-slide
 | Cards examined, all contests | 8,306 | 6,454 | 4,897 | 5,553 |
 | Est. cards for all at 3%, style-based | ≤ 4,100 | ≤ 6,400 | ≤ 5,200\* | ≤ 3,900 |
 
-* rlauxe's 2024 simulation: targets, statewide and most legislative contests in 4,792 cards
-
 \*Not counting two House contests in recount range
 
 ???
-Draft for John Caron to check, revise or reject. Every number below is from 2020, 2022, 2024 or 2026 general-election data as stated; estimates are labelled.
-
 Counts and risk levels: our analysis's cross-election database, which we may publish (true_contests, risk_calculations at each contest's latest round, ballot_comparisons). "Contested" leaves out uncontested contests (no margin): 6 in 2020, 6 in 2022, 8 in 2024, 12 in 2026. "Targeted" means the whole contest was a formal target (coverage_status 'targeted'): 2020 House Districts 30, 44 and 46 and Senate Districts 19 and 27; 2022 Senate District 30; 2024 House District 10; 2026 House District 52 and Senate Districts 3, 20, 24. Every other legislative contest was audited opportunistically, on cards drawn for other targets, and has an opportunistic risk level computed from all cards examined in its counties, downsampled to the lowest county sampling rate. Median risk level of the contested legislative contests: 0.1% (2020), 4.2% (2022), 14.2% (2024), 4.9% (2026). Cards examined: distinct cards in the comparison files (2024's 4,897 matches rlauxe's uniform count). 2026 figures are from round 2 data, computed 2026-11-22.
-
-Cross-check, 2024: John's rlauxe-based risk levels (not yet published) cover 67 of the 75 contested legislative contests; 14 of them at or below 3%, median 26%. They are higher than ours because rlauxe's n leaves out cards drawn for the statewide targets, which our analysis now counts.
 
 Estimated cards (an estimate, not an rlauxe run): no-discrepancy Kaplan-Markov sample size n = ln(0.03) / ln(1 − m / (2 × 1.03905)), the formula behind CORLA's own estimates (it reproduces the estMvrs column of risks-via-kotlin.csv). Style-based diluted margin m = margin in votes / contest_ballot_card_count (CORLA's count of cards carrying the contest), not the count of all cards in the contest's counties. The slide shows the upper end of a range: from the larger of the House sum and the Senate sum (House districts do not overlap, and Senate samples can reuse House-sampled cards) up to the sum of both. Ranges: 2020, 2,449 to 4,066; 2022, 4,773 to 6,377; 2024, 3,555 to 5,186 (without the two recount-range contests); 2026, 3,184 to 3,903. Discrepancies would raise these numbers; the other targets' samples would still be needed, and would overlap these. The numbers come from a script of ours, not yet published.
 
@@ -285,9 +279,7 @@ Estimated cards (an estimate, not an rlauxe run): no-discrepancy Kaplan-Markov s
 
 House District 1 (2024, two counties): 10,071 votes; diluted margin 0.68% over the 1,472,050 cards in its counties, 26.4% over its own 38,105 cards. Our analysis counts 360 cards examined for it, giving an opportunistic risk level of 31%.
 
-rlauxe simulation: https://github.com/JohnLCaron/rlauxe/blob/main/docs/cases/CorlaCounty2024.md ("Targeted contests plus important contests"; plot at https://johnlcaron.github.io/rlauxe/docs/cases/Corla24Dist/Corla24Dist-TargetPlus.html). Consistent sampling with card-style data, on CVRs simulated from county vote totals and card styles seen in the sampled cards: the targeted contests, all statewide contests, and contests whose names begin "State" or "Representative" needing fewer than 150 cards, in 4,792 cards, against 4,897 examined with uniform sampling. By the estimate above, 64 of the 75 contested 2024 legislative contests need fewer than 150 cards.
-
-Prerequisite: a trusted upper bound on the cards carrying each contest, from card styles in the ballot manifest (the same rlauxe document, "CVRs vs Card Styles"). CORLA manifests do not carry card styles today.
+Prerequisite: a trusted upper bound on the cards carrying each contest, from card styles in the ballot manifest (John Caron's rlauxe document [CorlaCounty2024](https://github.com/JohnLCaron/rlauxe/blob/main/docs/cases/CorlaCounty2024.md), "CVRs vs Card Styles"). CORLA manifests do not carry card styles today.
 
 ---
 ## Best practices and what's next
@@ -352,9 +344,9 @@ class: table-slide
 | Election | County-level targets | Statewide targets |
 |---|---:|---:|
 | 2019 | 63/63 | 1/1 |
-| 2020 (general) | 63/63 | 3/3 |
 | 2020 (presidential) | 0/0 | 2/2 |
 | 2020 (primary) | 88/88 | 1/1 |
+| 2020 (general) | 63/63 | 3/3 |
 | 2021 | 63/64 | 1/1 |
 | 2022 (primary) | 80/80 | 2/2 |
 | 2022 (general) | 63/63 | 6/6 |
@@ -371,7 +363,7 @@ Caption: Selection-reproduction results by election.
 
 Across the fourteen election instances where the necessary files exist (the earliest three instances predate the file formats this check requires), **956 of 958 checkable targets — 99.8% — reproduce the audit software's own official selection exactly: zero ballots missing, zero extra**, for every target but two. Results by election appear in the table. This table counts targets, not deduplicated contests as in Table 1 — a single county-level contest name run independently by, say, twenty counties contributes twenty targets here, so the two tables' totals are not meant to be compared directly.
 
-The 2024 primaries (added 2026-12-04) are checked in the analysis's draw pool, with manifests completed from CORLA's own batch comparison file: the public Broomfield and Montezuma manifests for the state primary each lack the final batch of the manifest CORLA used, and 35 counties have no public manifest for the presidential primary. Larimer's manifest order (its tabulators interleaved batch by batch) cannot be recovered from that file, so its Democratic presidential target is the one not reproduced, and 4 of the 42 statewide Republican draws are placed only to Larimer, not to the card.
+The 2024 primaries (added 2026-12-04) are checked in the analysis's draw pool, with manifests completed from CORLA's own batch comparison file where the public ones are incomplete or missing; the one target not reproduced, and 4 of the 42 statewide Republican draws placed only to a county, come from one county whose batch order that file cannot recover.
 
 ---
 class: table-slide
