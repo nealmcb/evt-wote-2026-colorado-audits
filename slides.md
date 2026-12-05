@@ -117,7 +117,7 @@ We focus here on these:
 * Observers checked each ballot read aloud against the CVR
 * Targeted and style-based extra draws
 
-<img src="morgan-observer-record.png" alt="Observer's printed record of Morgan ballot 103-74-21: Proposition 137 shown as No/Against in the CVR, with the observer's handwritten note that it was first read aloud as Yes" style="width: 95%">
+<img src="morgan-observer-record.png" alt="Observer's printed record of Morgan ballot 103-74-21: Proposition 137 shown as No/Against in the CVR, with the observer's handwritten note that it was first read aloud as Yes" style="width: 85%">
 
 ???
 Mike Raisch's record, Morgan board 1, page 5 of 12: the board first read Proposition 137 on
