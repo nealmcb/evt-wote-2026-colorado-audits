@@ -61,6 +61,7 @@ An audit of a contest is not the same as a risk-limiting audit of it.
 
 ???
 7,905 contests from 2019 through the 2026 general, as in Table 1; 981 of them in the 2026 general, and 400 in the 2024 state primary. The chart leaves out the 2020 and 2024 presidential primaries' 2 contests each (7,901 shown, 573 targeted). In 2024 CORLA audited the Democratic presidential primary only as 63 county contests, each on its own county's margin; we count it as one statewide contest, so it is opportunistic.
+Presidential primaries: CORLA targeted only the plurality winner; the delegate allocation, the real outcome, was not audited, so these contests' outcomes are not risk-limited.
 Targeted: the whole contest was a formal sampling target. A county portion of a multi-county contest, targeted on one county's margin, does not make the contest targeted.
 Opportunistic: every other contest, audited on the cards drawn for the targets. Each gets an opportunistic risk level, which CORLA does not report.
 Source: Table 1, from the rebuilt cross-election database (the 2024 primaries added 2026-12-04), which we may publish.
@@ -97,6 +98,8 @@ Too detailed to present; for readers of the deck. Open sample-sizes-by-county.sv
 <!-- analysis tables: start (make_table_slides.py) -->
 ---
 ## Limitations of Colorado audits
+
+* Presidential primaries: only the plurality winner is audited, not the delegate allocation
 
 ---
 ## Targeted sampling
@@ -241,6 +244,8 @@ class: table-slide, wide
 
 ???
 Caption: Targeted and opportunistic contests by election, and by county span.
+
+Presidential primaries: CORLA targeted only the plurality winner; the delegate allocation, the real outcome, was not audited, so these contests' outcomes are not risk-limited.
 
 Across the full survey (the table), **576 of 7,905 contests (7.3%) were targeted, and the other 7,329 (92.7%) were audited opportunistically**. Targeted contests are consistently a small minority of the total — never more than about 12% (setting aside the 2020 and 2024 presidential primaries, with two contests each), and 4 to 5% in the 2022 general and the 2026 primary and general, where the number of small down-ballot contests grows faster than the number of contests formally selected to drive sampling.
 
