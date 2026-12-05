@@ -131,11 +131,9 @@ House District 27, Jefferson County, 2020: Titone won by **1,892 votes**
 | Cards needed for a 3% risk limit | ~1,470 | ~240 |
 
 * Card styles say which contests each card carries
-* The margin is 3.1% of the 60,708 votes cast; 3.0% of cards,
-  because 2,823 cards carrying the race show no vote in it
 
 ???
-Votes: Brianna Titone 29,566, Vicki Pyne 27,674, Cory Schaeffer 3,468; margin 1,892, 3.1% of the 60,708 votes cast. The race is on 63,531 of Jefferson County's 381,834 cards (CORLA's card counts). The diluted margin is the margin over the cards sampled from: over all the county's cards, as uniform sampling must use, 0.50%; over the cards carrying the race, as style-based sampling can, 2.98%. Cards needed at 3% with no discrepancies, Kaplan-Markov as CORLA estimates it: n = ln(0.03) / ln(1 − m / (2 × 1.03905)), giving 1,469 and 243. In the real audit the race was audited opportunistically on the 229 Jefferson cards drawn for other targets: risk 58%.
+Votes: Brianna Titone 29,566, Vicki Pyne 27,674, Cory Schaeffer 3,468; margin 1,892. The race is on 63,531 of Jefferson County's 381,834 cards (CORLA's card counts). The diluted margin is the margin over the cards sampled from: over all the county's cards, as uniform sampling must use, 0.50%; over the cards carrying the race, as style-based sampling can, 2.98%. Cards needed at 3% with no discrepancies, Kaplan-Markov as CORLA estimates it: n = ln(0.03) / ln(1 − m / (2 × 1.03905)), giving 1,469 and 243. In the real audit the race was audited opportunistically on the 229 Jefferson cards drawn for other targets: risk 58%.
 
 ---
 ### Style-based sampling: same work, less risk
