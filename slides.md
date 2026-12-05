@@ -285,7 +285,9 @@ class: table-slide
 | 2022 (primary) | 80/80 | 2/2 |
 | 2022 (general) | 63/63 | 6/6 |
 | 2023 | 63/63 | 1/1 |
-| 2024 | 63/63 | 2/2 |
+| 2024 (general) | 63/63 | 2/2 |
+| 2024 (presidential) | 62/63 | 1/1 |
+| 2024 (primary) | 70/70 | 2/2 |
 | 2025 | 73/73 | 2/2 |
 | 2026 (primary) | 112/112 | 1/1 |
 | 2026 (general) | 66/66 | 5/5 |
@@ -293,7 +295,9 @@ class: table-slide
 ???
 Caption: Selection-reproduction results by election.
 
-From our analysis: Across the twelve election instances where the necessary files exist (the earliest three instances predate the file formats this check requires), **821 of 822 checkable targets — 99.9% — reproduce the audit software's own official selection exactly: zero ballots missing, zero extra**, for every target but one. Results by election appear in the table. This table counts targets, not deduplicated contests as in Table 1 — a single county-level contest name run independently by, say, twenty counties contributes twenty targets here, so the two tables' totals are not meant to be compared directly.
+Across the fourteen election instances where the necessary files exist (the earliest three instances predate the file formats this check requires), **956 of 958 checkable targets — 99.8% — reproduce the audit software's own official selection exactly: zero ballots missing, zero extra**, for every target but two. Results by election appear in the table. This table counts targets, not deduplicated contests as in Table 1 — a single county-level contest name run independently by, say, twenty counties contributes twenty targets here, so the two tables' totals are not meant to be compared directly.
+
+The 2024 primaries (added 2026-12-04) are checked in the analysis's draw pool, with manifests completed from CORLA's own batch comparison file: the public Broomfield and Montezuma manifests for the state primary each lack the final batch of the manifest CORLA used, and 35 counties have no public manifest for the presidential primary. Larimer's manifest order (its tabulators interleaved batch by batch) cannot be recovered from that file, so its Democratic presidential target is the one not reproduced, and 4 of the 42 statewide Republican draws are placed only to Larimer, not to the card.
 
 ---
 class: table-slide, wide
@@ -365,4 +369,3 @@ From our analysis: A from-scratch re-derivation of the same underlying Secretary
 ## More material
 
 * Note big risks of internet ballots, limited to print-disabled voters
-* Note the 2024 presidential and state primaries are not yet in the selection-reproduction table (Table 2)
