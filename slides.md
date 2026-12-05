@@ -211,10 +211,9 @@ and the Colorado Secretary of State's office
 [sites.google.com/view/auditenhancement](https://sites.google.com/view/auditenhancement)
 
 ---
-class: wide
-## Sample sizes by county and audit (detail)
+class: center
 
-<img src="sample-sizes-by-county.svg" style="height:560px">
+<img src="sample-sizes-by-county.svg" style="height:660px">
 
 ???
 Too detailed to present; for readers of the deck. Open sample-sizes-by-county.svg on its own to zoom; hovering a cell shows the county's cards and, where we have its manifest, the share of its cards examined. Counties are ordered by their largest ballot manifest. Big cells are counties with their own narrow targeted contests that went to more rounds: for example El Paso in the 2020 general (1,195 cards over three rounds, City of Colorado Springs Ballot Question 2C) and Arapahoe in 2019 (1,901). 2024 primary figures are round 1 only (Broomfield 1, Lake 1, Chaffee 2 cards in that round). Blank: the county is not in that audit's data (for example Gunnison in the 2020 general, Garfield before 2019). Same sources as the previous chart.

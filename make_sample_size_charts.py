@@ -105,18 +105,28 @@ def grid(audits, cards, manifest) -> str:
     counties = sorted(cards, key=lambda c: -size[c])
     vmax = max(v for c in cards.values() for v in c.values())
     cw, ch = 50, 15
-    LEFT, TOP = 110, 158
+    LEFT, TOP = 110, 250
     AVG_X = LEFT + cw * len(labels) + 10  # the averages column
     W = AVG_X + cw + 20
-    H = TOP + ch * len(counties) + 70
+    H = TOP + ch * len(counties) + 110
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          'font-family="Helvetica, Arial, sans-serif">',
-         f'<text x="10" y="24" font-size="18" font-weight="bold">Cards examined, by county '
-         '(largest first) and audit</text>',
-         '<text x="10" y="44" font-size="12">Darker = more cards (log scale). Blank: the county '
-         'is not in that audit\'s data. 2017-2018 count cards audited per round, summed.</text>',
-         '<text x="10" y="60" font-size="12">Average: the mean over the audits a county appears in; '
-         'under Total, the mean statewide total.</text>']
+         '<text x="10" y="42" font-size="36" font-weight="bold">Cards examined, by county and audit</text>']
+    # The key: swatches for round numbers on the log scale, and one for "not in the data".
+    kx, ky, sw = 10, 70, 62
+    p.append(f'<text x="{kx}" y="{ky + 26}" font-size="22">Cards:</text>')
+    kx += 80
+    for v in (1, 10, 30, 100, 300, 1000, vmax):
+        fill, ink = shade(v, vmax)
+        p.append(f'<rect x="{kx}" y="{ky}" width="{sw}" height="36" fill="{fill}"/>')
+        p.append(f'<text x="{kx + sw / 2}" y="{ky + 26}" font-size="20" text-anchor="middle" '
+                 f'fill="{ink}">{v:,}</text>')
+        kx += sw + 4
+    kx += 20
+    p.append(f'<rect x="{kx}" y="{ky}" width="{sw}" height="36" fill="#f2f2f2" stroke="#bbbbbb"/>')
+    p.append(f'<text x="{kx + sw + 8}" y="{ky + 26}" font-size="22">not in that audit\'s data</text>')
+    p.append(f'<text x="10" y="{ky + 66}" font-size="18">Counties largest first; darker = more cards '
+             '(log scale)</text>')
     for j, label in enumerate(labels):
         x = LEFT + j * cw + cw / 2
         p.append(f'<text transform="translate({x:.1f},{TOP - 6}) rotate(-60)" font-size="12">'
@@ -154,6 +164,10 @@ def grid(audits, cards, manifest) -> str:
     totals = [sum(c.get(label, 0) for c in cards.values()) for label in labels]
     p.append(f'<text x="{AVG_X + cw / 2:.1f}" y="{yt}" font-size="10" font-weight="bold" '
              f'text-anchor="middle">{sum(totals) / len(totals):,.0f}</text>')
+    p.append(f'<text x="10" y="{yt + 32}" font-size="15">Average: mean over the audits a county '
+             'appears in; under Total, the mean statewide total.</text>')
+    p.append(f'<text x="10" y="{yt + 52}" font-size="15">2017-2018: cards audited per round, '
+             'summed. 2024 primary: round 1 only.</text>')
     p.append("</svg>")
     return "\n".join(p) + "\n"
 
