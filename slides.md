@@ -2,7 +2,7 @@ class: center, middle
 
 ## Evidence and Best Practices from Colorado Audits
 
-### 7,503 contests in a decade
+### 7,967 contests in a decade
 
 Neal McBurnett, Lori Mohr Stevens, John Caron, Mike Raisch
 
@@ -56,19 +56,19 @@ An audit of a contest is not the same as a risk-limiting audit of it.
 
 <img src="contests.svg" width="100%">
 
-**7,503 contests** since 2019:
-**529 targeted**, **6,974 opportunistic**
+**7,967 contests** since 2019:
+**639 targeted**, **7,328 opportunistic**
 
 ???
-7,503 contests from 2019 through the 2026 general, as in Table 1 of our analysis; 981 of them in the 2026 general. The chart leaves out the 2020 presidential primary's 2 contests (7,501 shown, 527 targeted).
+7,967 contests from 2019 through the 2026 general, as in Table 1; 981 of them in the 2026 general, and 464 in the 2024 presidential and state primaries (64 and 400). The chart leaves out the 2020 presidential primary's 2 contests (7,965 shown, 637 targeted).
 Targeted: the whole contest was a formal sampling target. A county portion of a multi-county contest, targeted on one county's margin, does not make the contest targeted.
 Opportunistic: every other contest, audited on the cards drawn for the targets. Each gets an opportunistic risk level, which CORLA does not report.
-Source: Table 1 of our analysis, from the rebuilt cross-election database, which we may publish.
+Source: Table 1, from the rebuilt cross-election database (the 2024 primaries added 2026-12-04), which we may publish.
 
 ---
 ## Extensive and efficient auditing
 
-* **1,448,499** contest comparisons; **959** discrepancies (0.066%)
+* **1,510,722** contest comparisons; **975** discrepancies (0.065%)
 * Discrepancy rates vary about twentyfold between elections
 * Ten years: five contests went to round 3, one to round 4
 * Causes: mostly audit boards' ballot retrieval or data-entry slips, occasional adjudication or vote interpretation differences
@@ -231,16 +231,18 @@ class: table-slide, wide
 | 2022 (general) | 961 | 43 | 918 | 801 | 135 | 25 |
 | 2022 (primary) | 651 | 38 | 613 | 543 | 96 | 12 |
 | 2023 | 661 | 43 | 618 | 511 | 148 | 2 |
-| 2024 | 721 | 63 | 658 | 555 | 142 | 24 |
+| 2024 (general) | 721 | 63 | 658 | 555 | 142 | 24 |
+| 2024 (presidential) | 64 | 64 | 0 | 63 | 0 | 1 |
+| 2024 (primary) | 400 | 46 | 354 | 278 | 120 | 2 |
 | 2025 | 640 | 62 | 578 | 515 | 124 | 1 |
 | 2026 (general) | 981 | 52 | 929 | 814 | 141 | 26 |
 | 2026 (primary) | 620 | 26 | 594 | 512 | 97 | 11 |
-| **Total** | **7,503** | **529** | **6,974** | **6,037** | **1,356** | **110** |
+| **Total** | **7,967** | **639** | **7,328** | **6,378** | **1,476** | **113** |
 
 ???
 Caption: Targeted and opportunistic contests by election, and by county span.
 
-From our analysis: Across the full survey (the table), **529 of 7,503 contests (7.1%) were targeted, and the other 6,974 (92.9%) were audited opportunistically**. Targeted contests are consistently a small minority of the total — never more than about 10% (setting aside the 2020 presidential primary, whose only two contests were both targeted), and 4 to 5% in the 2022 general and the 2026 primary and general, where the number of small down-ballot contests grows faster than the number of contests formally selected to drive sampling.
+Across the full survey (the table), **639 of 7,967 contests (8.0%) were targeted, and the other 7,328 (92.0%) were audited opportunistically**. Targeted contests are consistently a small minority of the total — never more than about 12% (setting aside the 2020 and 2024 presidential primaries, whose contests were all targeted: one per county in 2024), and 4 to 5% in the 2022 general and the 2026 primary and general, where the number of small down-ballot contests grows faster than the number of contests formally selected to drive sampling.
 
 ---
 class: table-slide, wide
@@ -256,16 +258,18 @@ class: table-slide, wide
 | 2022 (general) | 961 | 43 | 918 | 37 | 801 | 135 | 25 |
 | 2022 (primary) | 651 | 38 | 613 | 1 | 543 | 96 | 12 |
 | 2023 | 661 | 43 | 618 | 69 | 511 | 148 | 2 |
-| 2024 | 721 | 63 | 658 | 59 | 555 | 142 | 24 |
+| 2024 (general) | 721 | 63 | 658 | 59 | 555 | 142 | 24 |
+| 2024 (presidential) | 64 | 64 | 0 | 0 | 63 | 0 | 1 |
+| 2024 (primary) | 400 | 46 | 354 | 6 | 278 | 120 | 2 |
 | 2025 | 640 | 62 | 578 | 30 | 515 | 124 | 1 |
 | 2026 (general) | 981 | 52 | 929 | 53 | 814 | 141 | 26 |
 | 2026 (primary) | 620 | 26 | 594 | 1 | 512 | 97 | 11 |
-| **Total** | **7,503** | **529** | **6,974** | **376** | **6,037** | **1,356** | **110** |
+| **Total** | **7,967** | **639** | **7,328** | **382** | **6,378** | **1,476** | **113** |
 
 ???
 Caption: Targeted and opportunistic contests by election, and by county span. "Of which no comparison row" is the part of the opportunistic count that no row of CORLA's comparison export names.
 
-Contests by election (2019 through the 2026 general), from our analysis as of commit ab9dc04 of the analysis repository. This version splits out the opportunistic contests that no row of CORLA's comparison export names; every one of them still has an opportunistic risk level.
+Contests by election (2019 through the 2026 general), from the analysis repository's talk_tables module (commit 0dba215 onward, the 2024 primaries included). This version splits out the opportunistic contests that no row of CORLA's comparison export names; every one of them still has an opportunistic risk level.
 
 ---
 class: table-slide
@@ -299,24 +303,26 @@ class: table-slide, wide
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 2018 general | 6 | 3 | 0 | 3 | 12 | 164,796 | 0.0073% |
 | 2019 | 26 | 12 | 10 | 20 | 68 | 58,659 | 0.1159% |
-| 2020 (primary) | 16 | 4 | 4 | 16 | 40 | 61,546 | 0.0650% |
-| 2020 (general) | 59 | 68 | 85 | 47 | 259 | 234,333 | 0.1105% |
+| 2020 (general) | 59 | 69 | 85 | 47 | 260 | 234,333 | 0.1110% |
 | 2020 (presidential) | 0 | 0 | 0 | 0 | 0 | 155 | 0.0000% |
-| 2021 | 5 | 11 | 11 | 5 | 32 | 60,597 | 0.0528% |
-| 2022 (primary) | 6 | 8 | 5 | 7 | 26 | 118,827 | 0.0219% |
+| 2020 (primary) | 16 | 4 | 4 | 16 | 40 | 61,546 | 0.0650% |
+| 2021 | 5 | 11 | 10 | 6 | 32 | 60,597 | 0.0528% |
 | 2022 (general) | 54 | 39 | 36 | 24 | 153 | 233,223 | 0.0656% |
+| 2022 (primary) | 6 | 8 | 5 | 7 | 26 | 118,827 | 0.0219% |
 | 2023 | 5 | 3 | 9 | 2 | 19 | 35,486 | 0.0535% |
-| 2024 | 47 | 52 | 71 | 55 | 225 | 149,272 | 0.1507% |
-| 2025 | 4 | 6 | 4 | 3 | 17 | 47,706 | 0.0356% |
-| 2026 (general) | 39 | 29 | 25 | 8 | 101 | 191,363 | 0.0528% |
+| 2024 (general) | 48 | 51 | 71 | 55 | 225 | 149,272 | 0.1507% |
+| 2024 (presidential) | 0 | 1 | 1 | 0 | 2 | 3,346 | 0.0598% |
+| 2024 (primary) | 4 | 2 | 2 | 2 | 10 | 58,877 | 0.0170% |
+| 2025 | 4 | 6 | 3 | 4 | 17 | 47,706 | 0.0356% |
+| 2026 (general) | 44 | 22 | 19 | 19 | 104 | 191,363 | 0.0543% |
 | 2026 (primary) | 5 | 0 | 0 | 2 | 7 | 92,536 | 0.0076% |
-| **Overall** | **272** | **235** | **260** | **192** | **959** | **1,448,499** | **0.0662%** |
-| Overall rate | 0.0188% | 0.0162% | 0.0179% | 0.0133% | — | — | 0.0662% |
+| **Overall** | **282** | **231** | **255** | **207** | **975** | **1,510,722** | **0.0645%** |
+| Overall rate | 0.0187% | 0.0153% | 0.0169% | 0.0137% | — | — | 0.0645% |
 
 ???
 Caption: Two- and one-vote overstatement (o2/o1) and one- and two-vote understatement (u1/u2) discrepancy counts and rates by election; Total counts typed discrepancies only. The 2017 coordinated election and the 2018 primary have no comparison data; Table~\ref{tab:county-discrepancy-totals} gives CORLA's county totals for them.
 
-From our analysis: Across every election with ballot-level comparison data (2018 general plus every "contest CSV"-era election, thirteen instances in all), **959 genuine, typed discrepancies were found across 1,448,499 examined contest-ballot comparisons, an overall rate of 0.066%** — broken down by Kaplan-Markov type and by election in the table.
+Across every election with ballot-level comparison data (2018 general, aggregate counts for its targeted contests only, plus every "contest CSV"-era election, fifteen instances in all), **975 genuine, typed discrepancies were found across 1,510,722 examined contest-ballot comparisons, an overall rate of 0.065%** — broken down by Kaplan-Markov type and by election in the table.
 
 ---
 class: table-slide
@@ -359,4 +365,4 @@ From our analysis: A from-scratch re-derivation of the same underlying Secretary
 ## More material
 
 * Note big risks of internet ballots, limited to print-disabled voters
-* Note the 2024 presidential and state primaries are not yet in the contest and discrepancy figures
+* Note the 2024 presidential and state primaries are not yet in the selection-reproduction table (Table 2)

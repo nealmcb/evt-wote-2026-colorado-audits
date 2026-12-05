@@ -2,9 +2,10 @@
 """Write contests.svg: contests per Colorado election, targeted and opportunistic.
 
 Written 2026-11-21 for the EVT/WOTE 2026 talk. The numbers are our analysis's
-contest coverage counts (its Table 1), computed that day from the cross-election database
-behind it, which we may publish, rebuilt with the 2026 general onboarded (2026 general
-files from the auditcenter mirror at commit 357c682). Two bands: targeted contests (the whole
+contest coverage counts (its Table 1), from the cross-election database behind it, which we
+may publish, rebuilt with the 2026 general onboarded (2026 general files from the auditcenter
+mirror at commit 357c682); the 2024 presidential and state primaries added 2026-12-04
+(``auditcenter_analyze.talk_tables``). Two bands: targeted contests (the whole
 contest was a formal target) and opportunistic contests (every other contest, audited on
 cards drawn for other targets; a contest whose only targets were county portions, each sized
 on one county's margin, is opportunistic). Every opportunistic contest has an opportunistic
@@ -24,6 +25,8 @@ ROWS = [  # election, targeted, opportunistic
     ("2022 primary", 38, 613),
     ("2022 general", 43, 918),
     ("2023", 43, 618),
+    ("2024 pres. primary", 64, 0),
+    ("2024 primary", 46, 354),
     ("2024 general", 63, 658),
     ("2025", 62, 578),
     ("2026 primary", 26, 594),
