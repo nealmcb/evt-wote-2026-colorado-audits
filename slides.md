@@ -142,6 +142,9 @@ photos themselves are not published. In the 2026 general no checks were recorded
 This page, checked afterwards (2026-12-05, not recorded): MATCH WITH UNREAD LINES, 104 lines
 matched, 0 differ, 22 unread (ticks over the text); located by its short hashes, since the scan
 cut off the QR code; committed in evidence version 6, Bitcoin block 976301.
+The checker also calls this extract "superseded": the server rebuilt it on 11/18, after the
+audit, once CORLA posted its selections. Same ballots, order and choices; only the header changed
+from PREDICTED ORDER to AUDIT CENTER ORDER, so every page hash changed.
 
 ---
 ## What observers found
