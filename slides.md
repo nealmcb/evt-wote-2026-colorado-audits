@@ -1,23 +1,5 @@
 class: center, middle
 
-## Draft: do not trust any of this yet
-
-Nearly unreviewed. Drafted with Claude, which repeatedly restated
-points it had misunderstood.
-
-The numbers rest on complicated notions: CORLA targeting
-**county portions** of multi-county contests on one county's margin,
-the risk levels of **opportunistic** contests, and
-**missing or inconsistent data** in the state's exports.
-
-Check every figure against our analysis and data. See README.md.
-
-???
-Remove this slide once the talk has been reviewed.
-
----
-class: center, middle
-
 ## Evidence and Best Practices from Colorado Audits
 
 ### 7,503 contests in a decade
@@ -41,12 +23,17 @@ To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colo
 ---
 ## Why this matters now
 
-* Risk-limiting audits are under attack from skeptics
+* LLMs, the Great Bug Uncovering, attack surge, and race to patch threaten elections too
+* Thankfully we (mostly) have voter-verified paper ballots and know how to audit them!
+* Still, even risk-limiting audits are under attack from skeptics
 * Officials trusting the audit is not enough
 * The public needs to be able to check it for itself
 
-**Goal:** move Colorado from *officials trust the audit*
-to *anyone can verify it*
+**Goals:**
+
+* Document Colorado successes
+* Move Colorado from *officials trust the audit* to *anyone can verify it*
+* Surface best practices for the rest of the country
 
 ---
 ## How Colorado audits
@@ -79,10 +66,10 @@ Opportunistic: every other contest, audited on the cards drawn for the targets. 
 Source: Table 1 of our analysis, from the rebuilt cross-election database, which we may publish.
 
 ---
-## What the data show
+## Extensive and efficient auditing
 
 * **1,448,499** contest comparisons; **959** discrepancies (0.066%)
-* Rates vary about twentyfold between elections
+* Discrepancy rates vary about twentyfold between elections
 * Ten years: five contests went to round 3, one to round 4
 * Causes: mostly audit boards' ballot retrieval or data-entry slips, occasional adjudication or vote interpretation differences
 
@@ -90,6 +77,12 @@ Source: Table 1 of our analysis, from the rebuilt cross-election database, which
 Discrepancies: o2/o1 overstatements and u1/u2 understatements, Kaplan-Markov typing matching CORLA's rule.
 Mirror: [github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter), files kept since 2017 at the Audit Center's own paths.
 Rounds: a target is what CORLA sizes a sample for, either a whole contest or a county portion of a multi-county contest sized on one county's margin. The five targets that reached round 3 were all whole contests: Otero County Clerk (2018 general, round 4), Proposition DD (2019, statewide), City of Colorado Springs Ballot Question 2C (2020 general), Kiowa County Treasurer (2022 general), Dove Creek Ambulance District Ballot Issue 6A (2024 general). Source: the Audit Center's round files, as mirrored at github.com/nealmcb/auditcenter.
+
+---
+## Limitations of Colorado audits
+
+---
+## Targeted sampling
 
 ---
 ## The 2026 pilots: verifiable observation
@@ -116,6 +109,50 @@ Thanks to the clerks: Tiffany Lee (La Plata), Carly Koppes (Weld), Kevin Strauch
 Targeted contests from CORLA's round 2 contest.csv and results report; round 2 was Jackson County Assessor and Montezuma County Commissioner District 1. CORLA's 71 targets are these 52 targeted contests plus 19 county portions of multi-county contests, each sized on one county's margin; a county portion is a target but not a targeted contest, so the 19 are not counted here.
 The Weld check uses CORLA's published round comparison file.
 Write-up: [docs/CLI_OBSERVER_SI.md](https://github.com/nealmcb/corla-observer/blob/main/docs/CLI_OBSERVER_SI.md) in [github.com/nealmcb/corla-observer](https://github.com/nealmcb/corla-observer)
+
+---
+class: table-slide
+## Style-based sampling: same work, far more contests confirmed
+
+| 2020 general election | Uniform, as audited | Style-based (model) |
+|---|---:|---:|
+| Ballot cards examined | 8,306 | ~8,200 |
+| Contested contests at or under 3% risk | 317 of 560 | 334 to 396 of 557 |
+| Contests over 50% risk (little evidence) | 148 | 32 to 49 |
+
+* Style-based: statewide, legislative, judicial and regional contests at 3%
+  (~3,900 cards), plus 100 cards per county for its local contests
+* Every contest except recounts at 3%: ~23,000 cards
+* Needs card styles (which contests each card carries) in the ballot manifest
+
+???
+Uniform, as audited: CORLA's 2020 general audit, all rounds; 8,306 distinct cards examined. Risk levels are our analysis's for every contested contest (652 contests, 92 uncontested), at its last round, with the discrepancies found: targeted contests as CORLA sized them, the rest opportunistic risk levels (Kaplan-Markov, gamma 1.03905, each county cut back to the lowest county sampling rate, which discards cards and so is conservative). With zero discrepancies the counts barely move (319 at or under 3%, 148 over 50%).
+
+Style-based model: our analysis's stylish_all_contests, "Pass B", 3%, simulated from the 2020 CVRs of 59 counties with CORLA's 2020 seed (other counties at their bounds). The state's contests are John Caron's strawman rule: 175 contests (17 statewide, 77 legislative, 17 regional, 64 judicial), first round 3,825 to 3,892 cards. Each county then spends up to 100 cards on its other contests (corla-observer's targeting menu, the "ladder"): 4,318 cards spent. Total about 8,150 to 8,210. Range in the table: at Colorado's historical discrepancy rates (334 at or under 3%, 49 over 50%) to zero discrepancies (396, 32). 557 contests: recounts (1) and IRV left out. Pooled risk treats the state sample's cards on a contest as a uniform sample of its cards.
+
+Every contest except recounts: "Pass A", single seed, 22,936 to 23,564 cards at 3% (about 15,500 at 10%), zero discrepancies.
+
+Not like for like in one respect: CORLA's 2020 sample was sized for its own 60 targets with real discrepancies and rounds; the model's state sample is sized for the strawman's 175 contests in one round. The point is the allocation: uniform sampling spends cards in proportion to county size, style-based sampling spends them where each contest needs them.
+
+---
+class: table-slide
+## Style-based sampling: fewer cards for the same contests (John Caron, rlauxe)
+
+| 2020 general, CORLA's 66 targets | Uniform | Style-based | Ratio |
+|---|---:|---:|---:|
+| Round 1 | 6,432 | 4,246 | 1.5 |
+| Round 2 | 8,006 | 4,443 | 1.8 |
+
+| Style-based, whole contests | Contests | Cards, round 1 | Cards, round 2 |
+|---|---:|---:|---:|
+| "Important" | 175 | 3,478 | 3,579 |
+| Important and targeted | 233 | 6,026 | 6,323 |
+| All | 520 | 15,834 | 16,264 |
+
+* Simulated errors at Colorado's 2020 rate (259 in 234,333, ~1 in 900); adaptive betting
+
+???
+John Caron's slide (email of 2026-12-04, "Slide showing advantages of style based sampling"), from rlauxe. For every contest on every card he changed the choice at random at the 2020 general's observed discrepancy rate (259 of 234,333 contest comparisons; now 260 in our typing), and used rlauxe's adaptive betting, which adjusts as errors are found. Six of CORLA's 66 targets are single-county portions of multi-county contests; every style-based contest is the whole contest. "Important": all statewide, regional, judicial and most multi-county contests. John's caution: he does not yet trust his earlier simulations of elections without CVRs, and will redo them.
 
 ---
 class: table-slide
@@ -316,3 +353,11 @@ Caption: Reconciliation of the independently re-derived discrepancy-report row c
 From our analysis: A from-scratch re-derivation of the same underlying Secretary of State reports, performed independently of an earlier published tally of the same eight elections, reproduces four of the eight exactly but comes up 20 rows short across the other four (814 versus 834 total, a 2.4% gap):
 
 <!-- analysis tables: end -->
+
+---
+## More material
+
+* Note big risks of internet ballots, limited to print-disabled voters
+* Note missing 2024 Primary - not yet recovered from CO SOS
+
+consider TODO: /srv/voting/audit/corla/talks/evt-wote-2026-colorado-audits/

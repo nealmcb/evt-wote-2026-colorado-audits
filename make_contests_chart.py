@@ -53,14 +53,14 @@ parts = [
 ]
 for v in range(0, top_value + 1, 250):
     parts.append(f'<line x1="{LEFT}" x2="{W - RIGHT}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#dddddd"/>')
-    parts.append(f'<text x="{LEFT - 8}" y="{y(v) + 5:.1f}" font-size="13" text-anchor="end">{v}</text>')
+    parts.append(f'<text x="{LEFT - 8}" y="{y(v) + 6:.1f}" font-size="18" text-anchor="end">{v}</text>')
 for i, (label, *values) in enumerate(ROWS):
     x = LEFT + i * step + (step - bar_w) / 2
     base = 0
     for v, (_, colour) in zip(values, COLOURS):
         parts.append(f'<rect x="{x:.1f}" y="{y(base + v):.1f}" width="{bar_w:.1f}" height="{y(base) - y(base + v):.1f}" fill="{colour}"/>')
         base += v
-    parts.append(f'<text x="{x + bar_w / 2:.1f}" y="{y(base) - 6:.1f}" font-size="12" text-anchor="middle">{base}</text>')
+    parts.append(f'<text x="{x + bar_w / 2:.1f}" y="{y(base) - 7:.1f}" font-size="17" text-anchor="middle">{base}</text>')
     parts.append(
         f'<text transform="translate({x + bar_w / 2:.1f},{TOP + plot_h + 14}) rotate(35)" font-size="13">{label}</text>'
     )
