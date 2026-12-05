@@ -123,9 +123,9 @@ Write-up: [docs/CLI_OBSERVER_SI.md](https://github.com/nealmcb/corla-observer/bl
 
 <img src="risk-bands.svg" width="88%">
 
-* Dilution: HD 27 (Jefferson County, 2020) won by 1,892 votes:
-  0.5% of the county's 381,834 cards, 3.0% of the 63,531 that carry it
-  (~1,470 cards drawn countywide, ~240 with card styles)
+* HD 27 (Jefferson, 2020) is on 17% of the county's cards.
+  Margin 3.1%; diluted 0.50% (uniform), 3.0% (style-based).
+  Sample at 3%: ~1,470 uniform, ~240 style-based
 * Needs card styles (which contests each card carries) in the ballot manifest
 
 ???
@@ -133,7 +133,7 @@ Uniform, as audited: CORLA's 2020 general audit, all rounds; 8,306 distinct card
 
 Style-based: our analysis's model (stylish_all_contests, "Pass B", 3%), simulated from the 2020 CVRs of 59 counties with CORLA's 2020 seed. The state samples John Caron's strawman contests at 3% (175: statewide, legislative, judicial, regional; 3,797 cards); each county then spends up to 100 cards on its other contests, stopping early once all are at or under 3% (4,318 cards spent of 6,300). Total 8,115. Shown at Colorado's historical discrepancy rates; with zero discrepancies: 396, 46, 84, 34. The three contests Colorado would recount get the risk the cards landing on them give: Arapahoe County Commissioner District 3 (165 votes) 99%, District Attorney 18th Judicial District (1,418 votes) 76%, Glenn Ridge Estates PID Ballot Issue 6D (a tie) 100%.
 
-Dilution example: House District 27 was audited opportunistically on Jefferson's 229 cards, risk 58%. Cards needed at 3% with no discrepancies, n = ln(0.03) / ln(1 − m / (2 × 1.03905)).
+Dilution example: House District 27, Brianna Titone 29,566, Vicki Pyne 27,674, Cory Schaeffer 3,468: margin 1,892 votes, 3.1% of the 60,708 votes cast. It is on 63,531 of Jefferson County's 381,834 cards (17%). Diluted margin over all the county's cards, as uniform sampling must use: 0.50%; over its own cards, as style-based sampling can: 2.98%. It was audited opportunistically on Jefferson's 229 cards, risk 58%. Cards needed at 3% with no discrepancies, n = ln(0.03) / ln(1 − m / (2 × 1.03905)).
 
 John Caron's rlauxe comparison (his slide of 2026-12-04): CORLA's 66 2020 targets need 6,432 cards uniformly against 4,246 style-based in round 1 (8,006 against 4,443 in round 2), with simulated errors at the 2020 rate.
 
