@@ -124,6 +124,25 @@ Mike Raisch's record, Morgan board 1, page 5 of 12: the board first read Proposi
 ballot 103-74-21 as Yes, then both members questioned it themselves and changed it to No before
 submitting. The header ties the page to the committed extract (372402f1).
 
+Checking a page live: on the observer server, a coordinator opens "Check a page" (/coord/check)
+and an observer the check page on their own link; take a phone photo of the printed page, or type
+the two short hashes from its header. It reads the QR code (the page's full hash) and every
+printed line, compares them with the committed extract, and says MATCH, MATCH WITH UNREAD LINES
+or MISMATCH, plus which evidence commitment covers the page (Bitcoin block, git commit). Command
+line: corla-observer photo check PHOTO --workspace W. A public /check page exists but is off by
+default during an audit, to keep the pages' content from the boards.
+
+Recorded? Yes, by default: each check adds a photo.checked event to the observers' hash-chained
+event log (verdict, counts, page and extract hashes, the photo's hash; never the ballot content),
+and keeps the photo, metadata stripped, visible only to coordinators and the sender (the public
+page keeps nothing; --no-record skips both). Committed? The event log is copied whole into each
+evidence commitment, so checks made before a commitment are timestamped and signed with it; the
+photos themselves are not published. In the 2026 general no checks were recorded live.
+
+This page, checked afterwards (2026-12-05, not recorded): MATCH WITH UNREAD LINES, 104 lines
+matched, 0 differ, 22 unread (ticks over the text); located by its short hashes, since the scan
+cut off the QR code; committed in evidence version 6, Bitcoin block 976301.
+
 ---
 ## What observers found
 
