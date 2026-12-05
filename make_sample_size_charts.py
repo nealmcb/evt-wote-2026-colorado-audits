@@ -7,7 +7,7 @@ counties by audits, shaded by cards examined). cards-examined.csv is written by 
 ``auditcenter_analyze.cards_examined`` (not yet published), whose docstring gives the sources:
 distinct cards in CORLA's comparison exports from 2019 on; the county final reports' per-round
 cards audited, summed, for 2017 and 2018; the 2024 primaries from the mirror's comparison files
-(the 2024 state primary's round 1 only). Colours: Okabe-Ito blue, orange and sky for the
+(the state primary's audit ended in round 1). Colours: Okabe-Ito blue, orange and sky for the
 election types, a single-hue blue scale for the grid; readable with red-green colour blindness,
 with every bar and cell labelled. Standard library only.
 
@@ -167,7 +167,7 @@ def grid(audits, cards, manifest) -> str:
     p.append(f'<text x="10" y="{yt + 32}" font-size="15">Average: mean over the audits a county '
              'appears in; under Total, the mean statewide total.</text>')
     p.append(f'<text x="10" y="{yt + 52}" font-size="15">2017-2018: cards audited per round, '
-             'summed. 2024 primary: round 1 only.</text>')
+             'summed.</text>')
     p.append("</svg>")
     return "\n".join(p) + "\n"
 

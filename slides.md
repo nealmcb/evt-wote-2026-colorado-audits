@@ -84,8 +84,17 @@ Rounds: a target is what CORLA sizes a sample for, either a whole contest or a c
 <img src="sample-sizes.svg" width="100%">
 
 ???
-Ballot cards examined in each statewide risk-limiting audit, all rounds. From 2019 on: distinct cards in CORLA's contest comparison export. 2017 and 2018: the county final reports' "Ballot Cards Audited" per round, summed (a card drawn in two rounds may count twice); the 2018 general has 59 counties' reports. The 2024 presidential primary and state primary come from the comparison files recovered from the Wayback Machine into the mirror; for the 2024 state primary only round 1 was captured, so its figure is round 1 only. The 2020 presidential primary audited only its two statewide contests, with wide margins: 155 cards. Single-county IRV pilots (Boulder 2023, 2025) are left out. Source: cards-examined.csv, from our analysis's cards_examined module.
+Ballot cards examined in each statewide risk-limiting audit, all rounds. From 2019 on: distinct cards in CORLA's contest comparison export. 2017 and 2018: the county final reports' "Ballot Cards Audited" per round, summed (a card drawn in two rounds may count twice); the 2018 general has 59 counties' reports. The 2024 presidential and state primaries are not yet in our database; their figures come from the comparison files in the mirror (the presidential primary's round 2 file, scraped live; the state primary's file, recovered from the Wayback Machine). The state primary's audit finished in one round, so that file is complete: its Activity Report and county final reports agree. The 2020 presidential primary audited only its two statewide contests, with wide margins: 155 cards. Single-county IRV pilots (Boulder 2023, 2025) are left out. Source: cards-examined.csv, from our analysis's cards_examined module.
 
+---
+class: center
+
+<img src="sample-sizes-by-county.svg" style="height:660px">
+
+???
+Too detailed to present; for readers of the deck. Open sample-sizes-by-county.svg on its own to zoom; hovering a cell shows the county's cards and, where we have its manifest, the share of its cards examined. Counties are ordered by their largest ballot manifest. Big cells are counties with their own narrow targeted contests that went to more rounds: for example El Paso in the 2020 general (1,195 cards over three rounds, City of Colorado Springs Ballot Question 2C) and Arapahoe in 2019 (1,901). The 2024 primary finished in one round; some counties examined almost nothing (Broomfield 1, Lake 1, Chaffee 2 cards, Las Animas none). Blank: the county is not in that audit's data (for example Gunnison in the 2020 general, Garfield before 2019). Same sources as the previous chart.
+
+<!-- analysis tables: start (make_table_slides.py) -->
 ---
 ## Limitations of Colorado audits
 
@@ -208,15 +217,6 @@ and the Colorado Secretary of State's office
 
 [sites.google.com/view/auditenhancement](https://sites.google.com/view/auditenhancement)
 
----
-class: center
-
-<img src="sample-sizes-by-county.svg" style="height:660px">
-
-???
-Too detailed to present; for readers of the deck. Open sample-sizes-by-county.svg on its own to zoom; hovering a cell shows the county's cards and, where we have its manifest, the share of its cards examined. Counties are ordered by their largest ballot manifest. Big cells are counties with their own narrow targeted contests that went to more rounds: for example El Paso in the 2020 general (1,195 cards over three rounds, City of Colorado Springs Ballot Question 2C) and Arapahoe in 2019 (1,901). 2024 primary figures are round 1 only (Broomfield 1, Lake 1, Chaffee 2 cards in that round). Blank: the county is not in that audit's data (for example Gunnison in the 2020 general, Garfield before 2019). Same sources as the previous chart.
-
-<!-- analysis tables: start (make_table_slides.py) -->
 ---
 class: table-slide, wide
 ### Table 1
@@ -359,4 +359,4 @@ From our analysis: A from-scratch re-derivation of the same underlying Secretary
 ## More material
 
 * Note big risks of internet ballots, limited to print-disabled voters
-* Note the 2024 primary is only partly recovered (round 1 only, from the Wayback Machine)
+* Note the 2024 presidential and state primaries are not yet in the contest and discrepancy figures
