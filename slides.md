@@ -10,7 +10,7 @@ Neal McBurnett, Lori Mohr Stevens, John Caron, Mike Raisch
 
 Rice University, Houston, Texas · December 7, 2026
 
-.footnote[Draft version 7 · 2026-12-05 19:43 MST]
+.footnote[Draft version 8 · 2026-12-06 16:03 MST]
 
 ???
 15 minutes in all: about 11 of talk, 4 for questions.
@@ -250,10 +250,26 @@ Votes: Brianna Titone 29,566, Vicki Pyne 27,674, Cory Schaeffer 3,468; margin 1,
 ???
 Uniform, as audited: CORLA's 2020 general audit, all rounds; 8,306 distinct cards examined. Risk levels are our analysis's for all 560 contested contests, at the last round, with the discrepancies found: targeted contests as CORLA sized them, the rest opportunistic risk levels (Kaplan-Markov, gamma 1.03905). Contests not targeted get only the cards that happen to land on them, spread by county size, and their margins are diluted over all the cards in their counties.
 
-Style-based: our analysis's consistent-sampling simulation (consistent_opportunistic_bands.py), from the 2020 CVRs of 59 counties, 20 trials. The state samples John Caron's strawman contests (175: statewide, legislative, judicial, regional) at fixed rates sized for 3%; each county adds up to 100 cards for its other contests. Every card is drawn by one public ticket order, about 7,198 cards in all. Each contest's risk counts only an equal-probability sample of its own cards: those whose tickets fall below the lowest sampling threshold among all its cards; other cards that happen to be drawn are not counted for it. Counts are cumulative: contests at or under each risk level, out of 560. Shown at Colorado's historical discrepancy rates; with zero discrepancies: 257, 386, 425, 486. The method still needs review by a statistician.
+Style-based: our analysis's consistent-sampling simulation (consistent_opportunistic_bands.py), from the 2020 CVRs of 59 counties, 20 trials. The state samples John Caron's strawman contests (175: statewide, legislative, judicial, regional) at fixed rates sized for 3%; each county adds up to 100 cards, raising the sampling thresholds of its own close contests, cheapest first. Every card is drawn by one public ticket order, 7,700 cards expected. Each contest's risk counts only an equal-probability sample of its own cards: those whose tickets fall below the lowest sampling threshold among all its cards; other cards that happen to be drawn are not counted for it. Counts are cumulative: contests at or under each risk level, out of 560. Shown at Colorado's historical discrepancy rates; risks over 20 simulated audits. A minimum of 5 cards per contest and 25 per county would add about 190 cards. The method still needs review by a statistician.
 
 John Caron's rlauxe comparison (his slide of 2026-12-04): CORLA's 66 2020 targets need 6,432 cards uniformly against 4,246 style-based in round 1 (8,006 against 4,443 in round 2), with simulated errors at the 2020 rate.
 
+
+---
+class: table-slide
+### Cards needed to audit to 3%
+
+Colorado 2020 general, full audit, errors at Colorado's historical rate
+
+| Contests audited to 3% | Sampling | Cards |
+|---|---|---:|
+| CORLA's 66 targets | Uniform (as now) | **8,006** |
+| The same 66 | Style-based | 4,443 |
+| Every statewide, legislative, judicial and regional contest (175) | Style-based | 3,579 |
+| Those 175 plus CORLA's targets: **233 whole contests** | Style-based | **6,323** |
+| Every contest (520) | Style-based | 16,264 |
+
+*Simulation: John Caron, rlauxe*
 ---
 class: table-slide
 ## Style-based audits of legislative contests

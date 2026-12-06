@@ -12,8 +12,8 @@ numbers are copied in from our analysis (not yet published):
 * Style-based: the analysis's consistent-sampling measure (auditcenter_analyze
   consistent_opportunistic, scripts/consistent_opportunistic_bands.py), simulated from the 2020
   CVRs: John Caron's strawman state contests sampled at fixed rates sized for 3%, plus up to 100
-  cards per county for its other contests, every card drawn by one public ticket order; 7,198
-  cards on average over 20 trials. Each contest's risk uses only its equal-probability sample: its
+  cards per county, allocated by raising its local contests' sampling thresholds, cheapest first;
+  every card drawn by one public ticket order; 7,700 cards expected; risks over 20 trials. Each contest's risk uses only its equal-probability sample: its
   cards whose tickets fall below the lowest sampling threshold of any of its cards. Shown at
   Colorado's historical discrepancy rates.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 BANDS = ["At or under 3%", "At or under 10%", "At or under 20%", "At or under 50%"]
 SERIES = [  # name, colour, counts per band
     ("Uniform, as audited: 8,306 cards", "#0072B2", [317, 377, 388, 412]),
-    ("Style-based: 7,198 cards", "#E69F00", [252, 385, 423, 483]),
+    ("Style-based: 7,700 cards", "#E69F00", [300, 432, 464, 501]),
 ]
 
 W, H = 760, 440
