@@ -149,6 +149,10 @@ Doesn't treat internet ballots as unverified
 
 <img src="weld-primary-auditing.jpg" alt="Audit board and observers at the Weld County audit of the 2026 primary" style="height: 540px; display: block; margin: 0 auto">
 
+???
+Notice the two audit board members and one staff person in the background, below a screen showing
+entries into the CORLA server, and observers in the foreground marking paper or 
+
 ---
 ## 2026 pilots: verifiable data, random selection
 
@@ -156,21 +160,22 @@ Doesn't treat internet ballots as unverified
 * Evidence **committed before the dice roll**:
   signed (Sigstore), timestamped (OpenTimestamps), published
 * Reproduced random selection from the seed
-* Observers checked each ballot read aloud against the CVR
-* 
-<img src="morgan-observer-record.png" alt="Observer's printed record of Morgan ballot 103-74-21: Proposition 137 shown as No/Against in the CVR, with the observer's handwritten note that it was first read aloud as Yes" style="width: 85%">
+* Multi-partisan observers checked each ballot read aloud against the CVR
+
+<img src="morgan-observer-record.png" alt="Observer's printed record of Morgan ballot 103-74-21: Proposition 137 shown as No/Against in the CVR, with the observer's handwritten note that it was also read aloud as Yes" style="width: 110%">
 
 ???
-Mike Raisch's record, Morgan board 1, page 5 of 12: the board first read Proposition 137 on
-ballot 103-74-21 as Yes, then both members questioned it themselves and changed it to No before
-submitting. The header ties the page to the committed extract (372402f1).
+Mike Raisch's record, Morgan board 1, page 5 of 12: the board went back and forth about
+an ambiguous mark on Proposition 137 ballot 103-74-21, and came back to it after finishing
+the rest, finally marking it as No before submitting.
+The header ties the page to the committed extract (372402f1).
 
-Checking a page live: on the observer server, a coordinator opens "Check a page" (/coord/check)
-and an observer the check page on their own link; take a phone photo of the printed page, or type
+Checking a page live: on the observer server: open the "check" page;
+take a phone photo of the printed page, or type
 the two short hashes from its header. It reads the QR code (the page's full hash) and every
 printed line, compares them with the committed extract, and says MATCH, MATCH WITH UNREAD LINES
-or MISMATCH, plus which evidence commitment covers the page (Bitcoin block, git commit). Command
-line: corla-observer photo check PHOTO --workspace W. A public /check page exists but is off by
+or MISMATCH, plus which evidence commitment covers the page (Bitcoin block, git commit).
+A public /check page exists but is off by
 default during an audit, to keep the pages' content from the boards.
 
 Recorded? Yes, by default: each check adds a photo.checked event to the observers' hash-chained
@@ -183,9 +188,6 @@ photos themselves are not published. In the 2026 general no checks were recorded
 This page, checked afterwards (2026-12-05, not recorded): MATCH WITH UNREAD LINES, 104 lines
 matched, 0 differ, 22 unread (ticks over the text); located by its short hashes, since the scan
 cut off the QR code; committed in evidence version 6, Bitcoin block 976301.
-The checker also calls this extract "superseded": the server rebuilt it on 11/18, after the
-audit, once CORLA posted its selections. Same ballots, order and choices; only the header changed
-from PREDICTED ORDER to AUDIT CENTER ORDER, so every page hash changed.
 
 ---
 ## 2026 pilots: observations
