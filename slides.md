@@ -10,7 +10,7 @@ Neal McBurnett, Lori Mohr Stevens, John Caron, Mike Raisch
 
 Rice University, Houston, Texas · December 7, 2026
 
-.footnote[Draft version 8 · 2026-12-06 16:03 MST]
+.footnote[Draft version 8 · 2026-12-06 16:16 MST]
 
 ???
 15 minutes in all: about 11 of talk, 4 for questions.
@@ -241,21 +241,6 @@ The contest was **not selected for RLA**.
 Votes: Brianna Titone 29,566, Vicki Pyne 27,674, Cory Schaeffer 3,468; margin 1,892. The race is on 63,531 of Jefferson County's 381,834 cards (CORLA's card counts). The diluted margin is the margin over the cards sampled from: over all the county's cards, as uniform sampling must use, 0.50%; over the cards carrying the race, as style-based sampling can, 2.98%. Cards needed at 3% with no discrepancies, Kaplan-Markov as CORLA estimates it: n = ln(0.03) / ln(1 − m / (2 × 1.03905)), giving 1,469 and 243. In the real audit the race was audited opportunistically on the 229 Jefferson cards drawn for other targets: risk 58%.
 
 ---
-### Style-based sampling: same work, less risk
-
-*Also moves from current manual contest selection with rule-based selection of all statewide, legislative, regional contests, with some extra cards at county level*
-
-<img src="risk-bands.svg" width="88%">
-
-???
-Uniform, as audited: CORLA's 2020 general audit, all rounds; 8,306 distinct cards examined. Risk levels are our analysis's for all 560 contested contests, at the last round, with the discrepancies found: targeted contests as CORLA sized them, the rest opportunistic risk levels (Kaplan-Markov, gamma 1.03905). Contests not targeted get only the cards that happen to land on them, spread by county size, and their margins are diluted over all the cards in their counties.
-
-Style-based: our analysis's consistent-sampling simulation (consistent_opportunistic_bands.py), from the 2020 CVRs of 59 counties, 20 trials. The state samples John Caron's strawman contests (175: statewide, legislative, judicial, regional) at fixed rates sized for 3%; each county adds up to 100 cards, raising the sampling thresholds of its own close contests, cheapest first. Every card is drawn by one public ticket order, 7,700 cards expected. Each contest's risk counts only an equal-probability sample of its own cards: those whose tickets fall below the lowest sampling threshold among all its cards; other cards that happen to be drawn are not counted for it. Counts are cumulative: contests at or under each risk level, out of 560. Shown at Colorado's historical discrepancy rates; risks over 20 simulated audits. A minimum of 5 cards per contest and 25 per county would add about 190 cards. The method still needs review by a statistician.
-
-John Caron's rlauxe comparison (his slide of 2026-12-04): CORLA's 66 2020 targets need 6,432 cards uniformly against 4,246 style-based in round 1 (8,006 against 4,443 in round 2), with simulated errors at the 2020 rate.
-
-
----
 class: table-slide
 ### Cards needed to audit to 3%
 
@@ -270,6 +255,21 @@ Colorado 2020 general, full audit, errors at Colorado's historical rate
 | Every contest (520) | Style-based | 16,264 |
 
 *Simulation: John Caron, rlauxe*
+---
+### Style-based sampling: same work, less risk
+
+*Also moves from current manual contest selection with rule-based selection of all statewide, legislative, regional contests, with some extra cards at county level*
+
+<img src="risk-bands.svg" width="88%">
+
+???
+Uniform, as audited: CORLA's 2020 general audit, all rounds; 8,306 distinct cards examined. Risk levels are our analysis's for all 560 contested contests, at the last round, with the discrepancies found: targeted contests as CORLA sized them, the rest opportunistic risk levels (Kaplan-Markov, gamma 1.03905). Contests not targeted get only the cards that happen to land on them, spread by county size, and their margins are diluted over all the cards in their counties.
+
+Style-based: our analysis's consistent-sampling simulation (consistent_opportunistic_bands.py), from the 2020 CVRs of 59 counties, 20 trials. The state samples John Caron's strawman contests (175: statewide, legislative, judicial, regional) at fixed rates sized for 3%; each county adds up to 100 cards, raising the sampling thresholds of its own close contests, cheapest first. Every card is drawn by one public ticket order, 7,700 cards expected. Each contest's risk counts only an equal-probability sample of its own cards: those whose tickets fall below the lowest sampling threshold among all its cards; other cards that happen to be drawn are not counted for it. Counts are cumulative: contests at or under each risk level, out of 560. Shown at Colorado's historical discrepancy rates; risks over 20 simulated audits. A minimum of 5 cards per contest and 25 per county would add about 190 cards. The method still needs review by a statistician.
+
+John Caron's rlauxe comparison (his slide of 2026-12-04): CORLA's 66 2020 targets need 6,432 cards uniformly against 4,246 style-based in round 1 (8,006 against 4,443 in round 2), with simulated errors at the 2020 rate.
+
+
 ---
 class: table-slide
 ## Style-based audits of legislative contests
@@ -288,6 +288,8 @@ class: table-slide
 Counts and risk levels: our analysis's cross-election database, which we may publish (true_contests, risk_calculations at each contest's latest round, ballot_comparisons). "Contested" leaves out uncontested contests (no margin): 6 in 2020, 6 in 2022, 8 in 2024, 12 in 2026. "Targeted" means the whole contest was a formal target (coverage_status 'targeted'): 2020 House Districts 30, 44 and 46 and Senate Districts 19 and 27; 2022 Senate District 30; 2024 House District 10; 2026 House District 52 and Senate Districts 3, 20, 24. Every other legislative contest was audited opportunistically, on cards drawn for other targets, and has an opportunistic risk level computed from all cards examined in its counties, downsampled to the lowest county sampling rate. Median risk level of the contested legislative contests: 0.1% (2020), 4.2% (2022), 14.2% (2024), 4.9% (2026). Cards examined: distinct cards in the comparison files (2024's 4,897 matches rlauxe's uniform count). 2026 figures are from round 2 data, computed 2026-11-22.
 
 Estimated cards (an estimate, not an rlauxe run): no-discrepancy Kaplan-Markov sample size n = ln(0.03) / ln(1 − m / (2 × 1.03905)), the formula behind CORLA's own estimates (it reproduces the estMvrs column of risks-via-kotlin.csv). Style-based diluted margin m = margin in votes / contest_ballot_card_count (CORLA's count of cards carrying the contest), not the count of all cards in the contest's counties. The slide shows the upper end of a range: from the larger of the House sum and the Senate sum (House districts do not overlap, and Senate samples can reuse House-sampled cards) up to the sum of both. Ranges: 2020, 2,449 to 4,066; 2022, 4,773 to 6,377; 2024, 3,555 to 5,186 (without the two recount-range contests); 2026, 3,184 to 3,903. Discrepancies would raise these numbers; the other targets' samples would still be needed, and would overlap these. The numbers come from a script of ours, not yet published.
+
+For 2020, the upper end (4,066) is above John Caron's 3,579 for all 175 statewide, legislative, judicial and regional contests on the cards-needed slide. Both hold: the upper end assumes House and Senate samples share no cards, while his rlauxe simulation lets every contest's sample overlap the others; our lower end, 2,449, assumes the Senate samples are drawn entirely from House-sampled cards.
 
 2024 recount-range contests (margin at most 0.5% of the winner's votes): House District 16, 20,640 to 20,633 (7 votes; diluted margin 0.016% over its 44,231 cards, about 46,000 cards); House District 19, 28,417 to 28,294 (123 votes; 0.20%, about 3,600 cards). With them the 2024 upper figure is about 54,800.
 
