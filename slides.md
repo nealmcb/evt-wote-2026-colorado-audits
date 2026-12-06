@@ -106,7 +106,7 @@ Surprising level of two-vote overstatements (vote for reported loser, not report
 | Overall rate | 0.0187% | 0.0153% | 0.0169% | 0.0137% | — | — | 0.0645% |
 
 ???
-Caption: Two- and one-vote overstatement (o2/o1) and one- and two-vote understatement (u1/u2) discrepancy counts and rates by election; Total counts typed discrepancies only. The 2017 coordinated election and the 2018 primary have no comparison data; Table~\ref{tab:county-discrepancy-totals} gives CORLA's county totals for them.
+Caption: Two- and one-vote overstatement (o2/o1) and one- and two-vote understatement (u1/u2) discrepancy counts and rates by election; Total counts typed discrepancies only. The 2017 coordinated election and the 2018 primary have no comparison data; CORLA's untyped county totals were 65 discrepancies in 2017 and 91 in the 2018 primary.
 
 Across every election with ballot-level comparison data (2018 general, aggregate counts for its targeted contests only, plus every "contest CSV"-era election, fifteen instances in all), **975 genuine, typed discrepancies were found across 1,510,722 examined contest-ballot comparisons, an overall rate of 0.065%** — broken down by Kaplan-Markov type and by election in the table.
 
@@ -188,10 +188,10 @@ cut off the QR code; committed in evidence version 6, Bitcoin block 976301.
 ## 2026 pilots: observations
 
 * Just 3 discrepancies out of 10,195 comparisons, 0.03%, all opportunistic
-* 2 misreadings, 1 more corrected before submission, flagged live by observers
-* 1 audit board data-entry error that differed from what was spoken.
+* 2 misreadings, flagged live by observers (a third was corrected before submission)
+* 1 audit board data-entry error that differed from what was spoken
 
-* Observers' recorded various ways: paper, Excel, online live and signed on their own devices,
+* Observers recorded in various ways: paper, Excel, online live and signed on their own devices,
   checkable without trusting the observer's server software
 
 * Targeted and style-based extra draws:
@@ -334,3 +334,4 @@ Caption: Targeted and opportunistic contests by election, and by county span.
 Presidential primaries: CORLA targeted only the plurality winner; the delegate allocation, the real outcome, was not audited, so these contests' outcomes are not risk-limited.
 
 Across the full survey (the table), **576 of 7,905 contests (7.3%) were targeted, and the other 7,329 (92.7%) were audited opportunistically**. Targeted contests are consistently a small minority of the total — never more than about 12% (setting aside the 2020 and 2024 presidential primaries, with two contests each), and 4 to 5% in the 2022 general and the 2026 primary and general, where the number of small down-ballot contests grows faster than the number of contests formally selected to drive sampling.
+<!-- analysis tables: end -->

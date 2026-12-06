@@ -102,8 +102,9 @@ TABLE_OVERRIDES = {
     ),
 }
 
-# Tables of the analysis left out of the talk.
-SKIP_TABLES = {3}
+# Tables of the analysis left out of the talk: 2 (selection reproduction) and 5 (2017 and 2018
+# untyped county totals) dropped 2026-12-06.
+SKIP_TABLES = {2, 3, 5}
 
 # Extra slides shown right after a given table: table number -> Markdown file beside this script.
 # Each file is shown as written; its first line ("# ...") becomes the slide's heading.
