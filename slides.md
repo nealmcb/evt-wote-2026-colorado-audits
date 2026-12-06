@@ -139,11 +139,6 @@ We focus here on these:
 * Humans don't check the comparison of the manual vote record with the cast vote record
 * Unpublished, and unconvincing risk levels for opportunistic contests
 
-* Note also non-voter-verified ballots (Internet receipt) 
-
-???
-Doesn't treat internet ballots as unverified
-
 ---
 ### Weld County Observation Pilot, 2026 Primary
 
