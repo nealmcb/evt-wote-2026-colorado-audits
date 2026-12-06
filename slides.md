@@ -10,7 +10,7 @@ Neal McBurnett, Lori Mohr Stevens, John Caron, Mike Raisch
 
 Rice University, Houston, Texas · December 7, 2026
 
-.footnote[Draft version 6 · 2026-12-05 11:29 MST]
+.footnote[Draft version 7 · 2026-12-05 19:43 MST]
 
 ???
 15 minutes in all: about 11 of talk, 4 for questions.
