@@ -137,7 +137,7 @@ We focus here on these:
   * Public can't guarantee integrity of random selection
 * Selection of contests for RLA by partisan official
 * Humans don't check the comparison of the manual vote record with the cast vote record
-* Unpublished, and unconvincing risk levels for opportunistic contests
+* Unpublished risk levels for opportunistic contests
 
 ---
 ### Weld County Observation Pilot, 2026 Primary
@@ -187,18 +187,17 @@ cut off the QR code; committed in evidence version 6, Bitcoin block 976301.
 ---
 ## 2026 pilots: observations
 
-* 3 discrepancies out of 10,195 comparisons, 0.03%, all opportunistic
+* Just 3 discrepancies out of 10,195 comparisons, 0.03%, all opportunistic
+* 2 misreadings, 1 more corrected before submission, flagged live by observers
+* 1 audit board data-entry error that differed from what was spoken.
 
-* 2 misreadings in Morgan (1 more corrected before submission), flagged live by observers
-* 1 audit board data-entry error in Weld
-
-* Observers' recorded various ways: paper, excel, online live and signed on their own devices,
+* Observers' recorded various ways: paper, Excel, online live and signed on their own devices,
   checkable without trusting the observer's server software
 
 * Targeted and style-based extra draws:
-  * Happy to choose ballots from bins, impressed at matches
   * "Pull 8th ballot from the 14th batch in ballot box #18"
   * Or target samples for contests by style leveraging the CVRs
+  * Happy to choose ballots from bins, impressed at matches
 
 ???
 Targeted contests from CORLA's round 2 contest.csv and results report; round 2 was Jackson County Assessor and Montezuma County Commissioner District 1. CORLA's 71 targets are these 52 targeted contests plus 19 county portions of multi-county contests, each sized on one county's margin; a county portion is a target but not a targeted contest, so the 19 are not counted here.
@@ -209,12 +208,14 @@ Write-up: [docs/CLI_OBSERVER_SI.md](https://github.com/nealmcb/corla-observer/bl
 class: table-slide
 ## Modernization of Colorado's Audits
 
-* Colorado RLA Modernization Working Group (DOS, Clerks, experts)
+Colorado RLA Modernization Working Group (DOS, Clerks, experts)
+
+My recommendations:
+
 * Automate timely redaction of cast-vote records: *anonymize_cvr*
 * Report risk levels for all contests
 * Audit yet more efficiently with style-based sampling
 * Adopt rule for selecting contests to target
-* etc.
 
 ???
 and consistent sampling
@@ -333,45 +334,3 @@ Caption: Targeted and opportunistic contests by election, and by county span.
 Presidential primaries: CORLA targeted only the plurality winner; the delegate allocation, the real outcome, was not audited, so these contests' outcomes are not risk-limited.
 
 Across the full survey (the table), **576 of 7,905 contests (7.3%) were targeted, and the other 7,329 (92.7%) were audited opportunistically**. Targeted contests are consistently a small minority of the total — never more than about 12% (setting aside the 2020 and 2024 presidential primaries, with two contests each), and 4 to 5% in the 2022 general and the 2026 primary and general, where the number of small down-ballot contests grows faster than the number of contests formally selected to drive sampling.
-
----
-class: table-slide
-### Selection reproduction data
-
-| Election | County-level targets | Statewide targets |
-|---|---:|---:|
-| 2019 | 63/63 | 1/1 |
-| 2020 (presidential) | 0/0 | 2/2 |
-| 2020 (primary) | 88/88 | 1/1 |
-| 2020 (general) | 63/63 | 3/3 |
-| 2021 | 63/64 | 1/1 |
-| 2022 (primary) | 80/80 | 2/2 |
-| 2022 (general) | 63/63 | 6/6 |
-| 2023 | 63/63 | 1/1 |
-| 2024 (presidential) | 62/63 | 1/1 |
-| 2024 (primary) | 70/70 | 2/2 |
-| 2024 (general) | 63/63 | 2/2 |
-| 2025 | 73/73 | 2/2 |
-| 2026 (primary) | 112/112 | 1/1 |
-| 2026 (general) | 66/66 | 5/5 |
-
-???
-Caption: Selection-reproduction results by election.
-
-Across the fourteen election instances where the necessary files exist (the earliest three instances predate the file formats this check requires), **956 of 958 checkable targets — 99.8% — reproduce the audit software's own official selection exactly: zero ballots missing, zero extra**, for every target but two. Results by election appear in the table. This table counts targets, not deduplicated contests as in Table 1 — a single county-level contest name run independently by, say, twenty counties contributes twenty targets here, so the two tables' totals are not meant to be compared directly.
-
-The 2024 primaries (added 2026-12-04) are checked in the analysis's draw pool, with manifests completed from CORLA's own batch comparison file where the public ones are incomplete or missing; the one target not reproduced, and 4 of the 42 statewide Republican draws placed only to a county, come from one county whose batch order that file cannot recover.
-
----
-class: table-slide
-### 2017 and 2018 primary discrepancies: untyped county totals
-
-| Election | Counties | Cards audited | Audited contests | Other contests | Total |
-|---|---:|---:|---:|---:|---:|
-| 2017 coordinated | 50 | 3,104 | 20 | 45 | 65 |
-| 2018 (primary) | 58 | 7,971 | 17 | 74 | 91 |
-
-???
-Caption: Discrepancies in the 2017 coordinated election and the 2018 primary as CORLA's state audit reports count them, summed over each county's latest Round Summary block: ballot cards audited, and discrepancies in the county's audited contests and in its other contests. The counts are untyped and count a ballot card once in each group, so they are not comparable with the rates of Table~\ref{tab:discrepancy-typing-by-election}.
-
-From our analysis: For the 2017 coordinated election and the 2018 primary, CORLA's state audit reports give only untyped county totals (the table): 65 discrepancies on 3,104 ballot cards audited in 50 counties in 2017, and 91 on 7,971 cards in 58 counties in the 2018 primary. CORLA's unit is not ours. For the 2022 general, which has both records, the state report's 7 discrepancies in audited contests and 52 in other contests are exactly the numbers of audited ballot cards with at least one genuine discrepancy in an audited contest and in any other contest; the same holds for the 2023 coordinated election and the 2026 primary. CORLA thus counts a card once in each group, however many of its contests disagree, where we count every contest: the 2022 general's 59 by CORLA's count are 186 genuine discrepancies (153 typed) by ours.
