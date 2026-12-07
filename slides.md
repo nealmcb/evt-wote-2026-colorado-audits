@@ -12,7 +12,7 @@ Rice University, Houston, Texas · December 7, 2026
 
 <img src="qr_code.png" width="190" alt="QR code for the slides">
 
-.footnote[Version 9 · 2026-12-06 22:21 MST]
+.footnote[Version 10 · 2026-12-07 06:09 MST]
 
 ???
 15 minutes in all: about 11 of talk, 4 for questions.
