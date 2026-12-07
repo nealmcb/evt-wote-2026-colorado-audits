@@ -273,33 +273,6 @@ John Caron's rlauxe comparison (his slide of 2026-12-04): CORLA's 66 2020 target
 
 
 ---
-class: table-slide
-## Style-based audits of legislative contests
-
-| Colorado general election | 2020 | 2022 | 2024 | 2026 |
-|---|---:|---:|---:|---:|
-| Contested House and Senate contests | 77 | 76 | 75 | 74 |
-| Targeted | 5 | 1 | 1 | 4 |
-| Risk level at or below 3% | 59 | 36 | 18 | 32 |
-| Cards examined, all contests | 8,306 | 6,454 | 4,897 | 5,553 |
-| Est. cards for all at 3%, style-based | ≤ 4,100 | ≤ 6,400 | ≤ 5,200\* | ≤ 3,900 |
-
-\*Not counting two House contests in recount range
-
-???
-Counts and risk levels: our analysis's cross-election database, which we may publish (true_contests, risk_calculations at each contest's latest round, ballot_comparisons). "Contested" leaves out uncontested contests (no margin): 6 in 2020, 6 in 2022, 8 in 2024, 12 in 2026. "Targeted" means the whole contest was a formal target (coverage_status 'targeted'): 2020 House Districts 30, 44 and 46 and Senate Districts 19 and 27; 2022 Senate District 30; 2024 House District 10; 2026 House District 52 and Senate Districts 3, 20, 24. Every other legislative contest was audited opportunistically, on cards drawn for other targets, and has an opportunistic risk level computed from all cards examined in its counties, downsampled to the lowest county sampling rate. Median risk level of the contested legislative contests: 0.1% (2020), 4.2% (2022), 14.2% (2024), 4.9% (2026). Cards examined: distinct cards in the comparison files (2024's 4,897 matches rlauxe's uniform count). 2026 figures are from round 2 data, computed 2026-11-22.
-
-Estimated cards (an estimate, not an rlauxe run): no-discrepancy Kaplan-Markov sample size n = ln(0.03) / ln(1 − m / (2 × 1.03905)), the formula behind CORLA's own estimates (it reproduces the estMvrs column of risks-via-kotlin.csv). Style-based diluted margin m = margin in votes / contest_ballot_card_count (CORLA's count of cards carrying the contest), not the count of all cards in the contest's counties. The slide shows the upper end of a range: from the larger of the House sum and the Senate sum (House districts do not overlap, and Senate samples can reuse House-sampled cards) up to the sum of both. Ranges: 2020, 2,449 to 4,066; 2022, 4,773 to 6,377; 2024, 3,555 to 5,186 (without the two recount-range contests); 2026, 3,184 to 3,903. Discrepancies would raise these numbers; the other targets' samples would still be needed, and would overlap these. The numbers come from a script of ours, not yet published.
-
-For 2020, the upper end (4,066) is above John Caron's 3,579 for all 175 statewide, legislative, judicial and regional contests on the cards-needed slide. Both hold: the upper end assumes House and Senate samples share no cards, while his rlauxe simulation lets every contest's sample overlap the others; our lower end, 2,449, assumes the Senate samples are drawn entirely from House-sampled cards.
-
-2024 recount-range contests (margin at most 0.5% of the winner's votes): House District 16, 20,640 to 20,633 (7 votes; diluted margin 0.016% over its 44,231 cards, about 46,000 cards); House District 19, 28,417 to 28,294 (123 votes; 0.20%, about 3,600 cards). With them the 2024 upper figure is about 54,800.
-
-House District 1 (2024, two counties): 10,071 votes; diluted margin 0.68% over the 1,472,050 cards in its counties, 26.4% over its own 38,105 cards. Our analysis counts 360 cards examined for it, giving an opportunistic risk level of 31%.
-
-Prerequisite: a trusted upper bound on the cards carrying each contest, from card styles in the ballot manifest (John Caron's rlauxe document [CorlaCounty2024](https://github.com/JohnLCaron/rlauxe/blob/main/docs/cases/CorlaCounty2024.md), "CVRs vs Card Styles"). CORLA manifests do not carry card styles today.
-
----
 ## Best practices and what's next
 
 * **Commit** the audit's inputs publicly before the seed
@@ -321,11 +294,13 @@ class: table-slide
 * Colorado Department of State
 * Philip Stark
 
-[sites.google.com/view/auditenhancement](https://sites.google.com/view/auditenhancement)<br>
-[github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter)<br>
-[github.com/nealmcb/anonymize_cvr](https://github.com/nealmcb/anonymize_cvr)<br>
-[github.com/JohnLCaron/rlauxe](https://github.com/JohnLCaron/rlauxe)<br>
-[github.com/nealmcb/corla-observer](https://github.com/nealmcb/corla-observer)
+Links:
+* [Our audit enhancement work](https://sites.google.com/view/auditenhancement)<br>
+* [Auditcenter archive](https://github.com/nealmcb/auditcenter)<br>
+* [anonymize_cvr program](https://github.com/nealmcb/anonymize_cvr)<br>
+* [John's rlauxe (SHANGRLA reimplemented)](https://github.com/JohnLCaron/rlauxe)<br>
+* [corla-observer: live Colorado observations](https://github.com/nealmcb/corla-observer)
+* [Audit results across the US](https://nealmcb.github.io/audit-results/)
 
 <span style="font-size: 85%">Slides: <a href="https://neal.mcburnett.org/elections/evt-wote-2026-colorado-audits/">neal.mcburnett.org/elections/evt-wote-2026-colorado-audits</a></span>
 
