@@ -18,6 +18,13 @@ Rice University, Houston, Texas · December 7, 2026
 15 minutes in all: about 11 of talk, 4 for questions.
 
 To display locally, run `view-presentation`.
+
+For live presentation:
+ reload
+ hit "c" to clone a second window
+ drag to projector screen and run "f" in that window for fullscreen
+ hit "p" to see notes in the original window
+
 To make a PDF: `decktape http://localhost:8000/#1 evt-wote-2026.pdf`
 To publish, run: rsync -av --exclude '.git' --exclude 'neal-ignore' ../evt-wote-2026-colorado-audits "$DIR"/site/elections/ and deploy that site (its PLAN.md: generate_directory_manifest.py, then npx wrangler deploy)
 To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colorado-audits/](https://neal.mcburnett.org/elections/evt-wote-2026-colorado-audits/)
@@ -26,7 +33,7 @@ To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colo
 ## Why this matters now
 
 * LLMs, the Great Bug Uncovering, attack surge, and race to patch threaten elections too
-* Thankfully we (mostly) have voter-verified paper ballots which allow evidence-based elections!
+* Thankfully we (mostly) have **voter-verified paper ballots** which allow **evidence-based elections**!
 * Help officials provide publicly-verifiable evidence
 
 **Goals:**
@@ -40,14 +47,14 @@ To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colo
 ---
 ## How Colorado audits
 
-* Every ballot is scanned centrally, so the **cast vote record (CVR)** can be **matched to individual ballots**
+* Every ballot is scanned centrally, so the **cast vote record (CVR)** can be **matched to individual ballots** via **imprinted ids**
 * A public dice roll seeds a publicly verifiable random sample
 * Audit boards review each sampled voter-verified ballot card and **report every mark on every contest**, without knowing how the system reported it
-* The CORLA software compares the two interpretations, driving the targeted contests (only) to meet the risk limit, by expanding the selection in extra rounds as necessary
+* The CORLA software compares the two interpretations, driving the **targeted contests** (only) to meet the risk limit, by expanding the selection in extra rounds as necessary
 
 * The other contests are all audited *opportunistically*, but not guaranteed to meet a risk limit
 
-Note: some data is still incomplete, some analysis is preliminary, these figures will be updated as we fill in the gaps
+Note: some data is still incomplete, some analysis is **preliminary**, these figures will be updated as we fill in the gaps
 
 ???
 Targeted contests drive the sample size; the rest are compared "opportunistically".
@@ -71,10 +78,13 @@ Source: Table 1, from the rebuilt cross-election database (the 2024 primaries ad
 ---
 ## Extensive and efficient auditing
 
-* **1,510,722** contest comparisons; **975** discrepancies (0.065%)
+* **1,510,722** contest comparisons; 
+* **975** discrepancies (0.065%)
 * Discrepancy rates vary about twentyfold between elections
 * Ten years: five contests went to round 3, one to round 4
 * Causes: mostly audit board retrieving the wrong ballot. Also data-entry slips, occasional issues from voting system adjudication or ambiguous marks
+
+* **Thousands of opportunistic contest also under 3% risk!**
 
 ???
 Discrepancies: o2/o1 overstatements and u1/u2 understatements, Kaplan-Markov typing matching CORLA's rule.
@@ -260,7 +270,7 @@ Colorado 2020 general, full audit, errors at Colorado's historical rate
 ---
 ### Style-based sampling: same work, less risk
 
-*An example which also moves from current manual contest selection to rule-based selection of all statewide, legislative, regional contests, with some extra cards at county level*
+Latest simulations of a more comprehensive contest selection rule: all statewide, legislative, regional contests, with targeted extra cards
 
 <img src="risk-bands.svg" width="88%">
 
@@ -275,10 +285,14 @@ John Caron's rlauxe comparison (his slide of 2026-12-04): CORLA's 66 2020 target
 ---
 ## Best practices and what's next
 
-* **Commit** the audit's inputs publicly before the seed
+* **Ballot-level style-based sampling** easiest via central-count
 * **Redact automatically** (anonymize_cvr) and publish no small counts
+* **Commit** the audit's inputs publicly before the seed
 * **Style-based RLAs**: cover more contests with less work
 * **Independent observers** with verifiable records
+
+Needed:
+* **Chain of custody protections** via [published ballot image hashes right after scans](https://docs.google.com/document/d/1WpiF25uxk0Fz_CbgtdpIaPP_ExgS0pFQgjNxx3_ohkI/edit?tab=t.0#heading=h.bwgq3jgayw3e)
 
 ???
 anonymize_cvr 0.4.0: precinct redaction by default, rare contests and rare ballot types redacted.
