@@ -258,7 +258,7 @@ Colorado 2020 general, full audit, errors at Colorado's historical rate
 ---
 ### Style-based sampling: same work, less risk
 
-*Also moves from current manual contest selection with rule-based selection of all statewide, legislative, regional contests, with some extra cards at county level*
+*An example which also moves from current manual contest selection to rule-based selection of all statewide, legislative, regional contests, with some extra cards at county level*
 
 <img src="risk-bands.svg" width="88%">
 
@@ -317,12 +317,11 @@ class: table-slide
 * Colorado Department of State
 * Philip Stark
 
-[github.com/nealmcb/corla-observer](https://github.com/nealmcb/corla-observer)
-[github.com/nealmcb/anonymize_cvr](https://github.com/nealmcb/anonymize_cvr)
-[github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter)
-[github.com/JohnLCaron/rlauxe](https://github.com/JohnLCaron/rlauxe)
-
 [sites.google.com/view/auditenhancement](https://sites.google.com/view/auditenhancement)
+[github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter)
+[github.com/nealmcb/anonymize_cvr](https://github.com/nealmcb/anonymize_cvr)
+[github.com/JohnLCaron/rlauxe](https://github.com/JohnLCaron/rlauxe)
+[github.com/nealmcb/corla-observer](https://github.com/nealmcb/corla-observer)
 
 ---
 class: table-slide, wide
