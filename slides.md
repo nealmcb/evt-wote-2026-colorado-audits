@@ -10,7 +10,9 @@ Neal McBurnett, Lori Mohr Stevens, John Caron, Mike Raisch
 
 Rice University, Houston, Texas · December 7, 2026
 
-.footnote[Draft version 8 · 2026-12-06 16:16 MST]
+<img src="qr_code.png" width="190" alt="QR code for the slides">
+
+.footnote[Version 9 · 2026-12-06 22:21 MST]
 
 ???
 15 minutes in all: about 11 of talk, 4 for questions.
@@ -312,16 +314,20 @@ anonymize_cvr 0.4.0: precinct redaction by default, rare contests and rare ballo
 class: table-slide
 ## Thanks
 
+<img src="qr_code.png" width="220" alt="QR code for the slides" style="float: right">
+
 * Matt Crane (Clerks Association, former Arapahoe Clerk)
 * Pilot county clerks: Tiffany Lee (La Plata), Carly Koppes (Weld), Kevin Strauch (Morgan)
 * Colorado Department of State
 * Philip Stark
 
-[sites.google.com/view/auditenhancement](https://sites.google.com/view/auditenhancement)
-[github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter)
-[github.com/nealmcb/anonymize_cvr](https://github.com/nealmcb/anonymize_cvr)
-[github.com/JohnLCaron/rlauxe](https://github.com/JohnLCaron/rlauxe)
+[sites.google.com/view/auditenhancement](https://sites.google.com/view/auditenhancement)<br>
+[github.com/nealmcb/auditcenter](https://github.com/nealmcb/auditcenter)<br>
+[github.com/nealmcb/anonymize_cvr](https://github.com/nealmcb/anonymize_cvr)<br>
+[github.com/JohnLCaron/rlauxe](https://github.com/JohnLCaron/rlauxe)<br>
 [github.com/nealmcb/corla-observer](https://github.com/nealmcb/corla-observer)
+
+<span style="font-size: 85%">Slides: <a href="https://neal.mcburnett.org/elections/evt-wote-2026-colorado-audits/">neal.mcburnett.org/elections/evt-wote-2026-colorado-audits</a></span>
 
 ---
 class: table-slide, wide
