@@ -12,7 +12,7 @@ Rice University, Houston, Texas · December 7, 2026
 
 <img src="qr_code.png" width="190" alt="QR code for the slides">
 
-.footnote[Version 10 · 2026-12-07 06:09 MST]
+.footnote[Version 11 · 2026-12-07 11:29 MST]
 
 ???
 15 minutes in all: about 11 of talk, 4 for questions.
@@ -47,7 +47,7 @@ To visit: google-chrome [https://neal.mcburnett.org/elections/evt-wote-2026-colo
 ---
 ## How Colorado audits
 
-* Every ballot is scanned centrally, so the **cast vote record (CVR)** can be **matched to individual ballots** via **imprinted ids**
+* Every ballot is scanned centrally, so the **cast vote record (CVR)** can be **matched to individual ballots** via **imprinted IDs or batch position**
 * A public dice roll seeds a publicly verifiable random sample
 * Audit boards review each sampled voter-verified ballot card and **report every mark on every contest**, without knowing how the system reported it
 * The CORLA software compares the two interpretations, driving the **targeted contests** (only) to meet the risk limit, by expanding the selection in extra rounds as necessary
@@ -78,13 +78,13 @@ Source: Table 1, from the rebuilt cross-election database (the 2024 primaries ad
 ---
 ## Extensive and efficient auditing
 
-* **1,510,722** contest comparisons; 
+* **1,510,722** contest comparisons
 * **975** discrepancies (0.065%)
 * Discrepancy rates vary about twentyfold between elections
 * Ten years: five contests went to round 3, one to round 4
 * Causes: mostly audit board retrieving the wrong ballot. Also data-entry slips, occasional issues from voting system adjudication or ambiguous marks
 
-* **Thousands of opportunistic contest also under 3% risk!**
+* **Over 2,000 opportunistic contests also under 10% risk!**
 
 ???
 Discrepancies: o2/o1 overstatements and u1/u2 understatements, Kaplan-Markov typing matching CORLA's rule.
