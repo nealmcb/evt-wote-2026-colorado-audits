@@ -2,23 +2,10 @@
 
 Live deck: https://neal.mcburnett.org/elections/evt-wote-2026-colorado-audits/
 
-**Do not trust any of this yet.** The slides, notes and chart are a draft that has had almost no
-review. They were drafted with Claude, which repeatedly restated points it had misunderstood, for
-example about which contests were targeted. The numbers rest on complicated notions that are easy
-to get wrong:
-
-- CORLA's targets include county portions of multi-county contests, each sized on one county's
-  margin alone; a county portion is a target, but it does not make the contest a targeted contest.
-- Contests that no row of CORLA's comparison export names are still opportunistic contests, with
-  opportunistic risk levels; they are not unaudited or unknown.
-- The state's exports have missing and inconsistent data, which the counts depend on.
-
-Check every figure against our analysis and data before using it.
-
 ## What is here
 
-A draft of the 15-minute talk for EVT/WOTE 2026, as a [remark.js](https://remarkjs.com) slide
-deck:
+The 15-minute talk given at EVT/WOTE 2026 (Rice University, 2026-12-07), as a
+[remark.js](https://remarkjs.com) slide deck:
 
 - `slides.md`: the slides, with speaker notes after each `???`. The last slides, between the
   `analysis tables` markers, are the tables of our analysis.
